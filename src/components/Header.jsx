@@ -25,7 +25,6 @@ export function Header({ page, onGoTo }) {
         <div className="container">
           <div className="hero-text">
             <h1>{text.pageTitle}</h1>
-            <p>{text.pageIntro}</p>
           </div>
 
           <div className="registry-card">

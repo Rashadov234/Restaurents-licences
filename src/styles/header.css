@@ -49,17 +49,12 @@
   font-size: clamp(27px, 3.5vw, 42px);
 }
 
-.hero p {
-  max-width: 66ch;
-  margin-top: 8px;
-  color: var(--muted);
-}
-
 /* ---- the card that leads to the registry page ---- */
 
 .registry-card {
   position: relative;
-  padding: 16px 18px;
+  justify-self: end; /* only as wide as its words */
+  padding: 12px 14px 12px 16px;
   border: 1px solid var(--line-strong);
   border-radius: 16px;
   background: #fff;
@@ -91,8 +86,8 @@
   flex-wrap: wrap; /* the button drops below the line when the card is too narrow */
   align-items: center;
   justify-content: space-between;
-  gap: 8px 12px;
-  margin-top: 8px;
+  gap: 6px 16px;
+  margin-top: 2px;
 }
 
 .registry-card-row p {
@@ -105,6 +100,8 @@
 
 .registry-card .pill {
   flex-shrink: 0;
+  min-height: 38px;
+  padding: 4px 16px;
   text-decoration: none;
 }
 
@@ -115,5 +112,9 @@
 
   .hero-text {
     min-height: 0;
+  }
+
+  .registry-card {
+    justify-self: start;
   }
 }

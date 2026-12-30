@@ -3,9 +3,7 @@
 
 const en = {
   languageSwitch: 'العربية',
-  pageTitle: "Lebanon's tourism licences nearly stopped after 2019",
-  pageIntro:
-    "The ministry's list shows nine licences from 2021 to 2025, against 60 in 2007 alone. Every dot on this page is one licence.",
+  pageTitle: "Lebanon's restaurant licences nearly stopped after 2019",
 
   registryLink: {
     title: 'The full registry',
@@ -148,9 +146,7 @@ const en = {
 
 const ar = {
   languageSwitch: 'English',
-  pageTitle: 'رخص السياحة في لبنان شبه توقفت بعد 2019',
-  pageIntro:
-    'تُظهر لائحة الوزارة تسع رخص بين 2021 و2025، مقابل 60 رخصة في 2007 وحدها. كل نقطة في هذه الصفحة هي رخصة واحدة.',
+  pageTitle: 'رخص المطاعم في لبنان شبه توقفت بعد 2019',
 
   registryLink: {
     title: 'السجل الكامل',
