@@ -13,7 +13,7 @@ import { yearsLayout } from './layouts/yearsLayout.js';
 import { randomIndex, sortByKindThenDate } from './lib/licences.js';
 import { scrollBehaviour } from './lib/viewport.js';
 
-const SECTION_IDS = ['years', 'kinds', 'places', 'stars', 'landlords'];
+const SECTION_IDS = ['places', 'years', 'kinds', 'stars', 'landlords'];
 
 const scrollToSection = (id) =>
   document.getElementById(id)?.scrollIntoView({ behavior: scrollBehaviour() });
@@ -111,8 +111,6 @@ export default function App() {
       <JumpLinks sectionIds={[...SECTION_IDS, 'registry']} onJump={scrollToSection} />
 
       <main>
-        <DotSection {...sectionProps('years')} buildLayout={yearsLayout} hasLegend />
-        <DotSection {...sectionProps('kinds')} buildLayout={kindsLayout} hasFooter={false} />
         <DotSection
           {...sectionProps('places')}
           buildLayout={placesLayoutForView}
@@ -127,6 +125,8 @@ export default function App() {
             }}
           />
         </DotSection>
+        <DotSection {...sectionProps('years')} buildLayout={yearsLayout} hasLegend />
+        <DotSection {...sectionProps('kinds')} buildLayout={kindsLayout} hasFooter={false} />
         <DotSection {...sectionProps('stars')} buildLayout={starsLayout} hasLegend />
         <DotSection {...sectionProps('landlords')} buildLayout={landlordsLayout} hasLegend />
       </main>
