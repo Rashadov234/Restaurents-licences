@@ -1,4 +1,4 @@
-import { GOVERNORATES, KINDS } from '../data/categories.js';
+import { GOVERNORATES, KINDS } from '../content/index.js';
 
 const kindColours = new Map(KINDS.map(({ id, colour }) => [id, colour]));
 const governorateColours = new Map(GOVERNORATES.map(({ id, colour }) => [id, colour]));

@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "registry_columns.schema.json",
+  "title": "registry_columns",
+  "description": "The columns of the registry table. Their headings are in ui_strings under registry.columns.<id>.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": { "enum": ["number", "issuedOn", "name", "type", "className", "investor", "owner", "town", "street", "scanPage"], "description": "The licences column it shows" },
+      "order": { "$ref": "common.schema.json#/definitions/order" }
+    },
+    "required": ["id", "order"],
+    "additionalProperties": false
+  }
+}

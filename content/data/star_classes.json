@@ -1,0 +1,38 @@
+[
+  {
+    "id": 5,
+    "order": 1,
+    "labelEn": "Five stars",
+    "labelAr": "خمس نجوم"
+  },
+  {
+    "id": 4,
+    "order": 2,
+    "labelEn": "Four stars",
+    "labelAr": "أربع نجوم"
+  },
+  {
+    "id": 3,
+    "order": 3,
+    "labelEn": "Three stars",
+    "labelAr": "ثلاث نجوم"
+  },
+  {
+    "id": 2,
+    "order": 4,
+    "labelEn": "Two stars",
+    "labelAr": "نجمتان"
+  },
+  {
+    "id": 1,
+    "order": 5,
+    "labelEn": "One star",
+    "labelAr": "نجمة"
+  },
+  {
+    "id": 0,
+    "order": 6,
+    "labelEn": "No star class",
+    "labelAr": "بلا نجوم"
+  }
+]

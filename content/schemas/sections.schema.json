@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "sections.schema.json",
+  "title": "sections",
+  "description": "The charts of the home page. Their titles are in ui_strings under sections.<id>.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": { "enum": ["places", "years", "kinds", "stars", "landlords"], "description": "Also the section's address, such as /en/#places" },
+      "showsFollowedLicence": { "type": "boolean", "description": "Whether the section marks the licence being followed" }
+    },
+    "required": ["id", "showsFollowedLicence"],
+    "additionalProperties": false
+  }
+}

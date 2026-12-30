@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "common.schema.json",
+  "title": "Shared column types",
+  "definitions": {
+    "slug": {
+      "description": "A stable, URL-safe key: lowercase letters, digits and hyphens. Never change one once published.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "order": { "description": "Position in lists, from 1.", "type": "integer", "minimum": 1 },
+    "colour": { "description": "A hex colour, such as #0a8fae.", "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "mapSide": { "description": "The side of the map the name is written on.", "enum": ["left", "right"] },
+    "date": { "description": "A date, YYYY-MM-DD.", "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "label": { "description": "A name shown on the page.", "type": "string", "minLength": 1 }
+  }
+}

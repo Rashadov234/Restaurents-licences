@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "kinds.schema.json",
+  "title": "kinds",
+  "description": "What a place serves. Dots are sorted and coloured by kind.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": { "$ref": "common.schema.json#/definitions/slug" },
+      "order": { "$ref": "common.schema.json#/definitions/order", "description": "Order in legends and lists, and the order dots are sorted in" },
+      "chartOrder": { "$ref": "common.schema.json#/definitions/order", "description": "Order of the bars in the Kinds chart" },
+      "colour": { "$ref": "common.schema.json#/definitions/colour" },
+      "labelEn": { "$ref": "common.schema.json#/definitions/label" },
+      "labelAr": { "$ref": "common.schema.json#/definitions/label" }
+    },
+    "required": ["id", "order", "chartOrder", "colour", "labelEn", "labelAr"],
+    "additionalProperties": false
+  }
+}

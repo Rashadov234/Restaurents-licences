@@ -1,0 +1,18 @@
+[
+  {
+    "id": "kind",
+    "order": 1
+  },
+  {
+    "id": "year",
+    "order": 2
+  },
+  {
+    "id": "district",
+    "order": 3
+  },
+  {
+    "id": "landlord",
+    "order": 4
+  }
+]

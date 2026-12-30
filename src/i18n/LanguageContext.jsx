@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo } from 'react';
 
+import { LANGUAGES, findById } from '../content/index.js';
 import { navigate, pathFor, useRoute } from '../lib/route.js';
 import { translations } from './translations.js';
 
@@ -14,7 +15,7 @@ export function LanguageProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.lang = language;
-    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.dir = findById(LANGUAGES, language).direction;
     document.title = translations[language].documentTitle;
   }, [language]);
 

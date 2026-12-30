@@ -1,0 +1,38 @@
+[
+  {
+    "id": "number",
+    "order": 1
+  },
+  {
+    "id": "issuedOn",
+    "order": 2
+  },
+  {
+    "id": "name",
+    "order": 3
+  },
+  {
+    "id": "type",
+    "order": 4
+  },
+  {
+    "id": "className",
+    "order": 5
+  },
+  {
+    "id": "investor",
+    "order": 6
+  },
+  {
+    "id": "owner",
+    "order": 7
+  },
+  {
+    "id": "town",
+    "order": 8
+  },
+  {
+    "id": "street",
+    "order": 9
+  }
+]

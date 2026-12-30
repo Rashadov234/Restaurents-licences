@@ -1,0 +1,42 @@
+[
+  {
+    "id": "beirut",
+    "order": 1,
+    "colour": "#e58a00",
+    "mapSide": "left",
+    "labelEn": "Beirut",
+    "labelAr": "بيروت"
+  },
+  {
+    "id": "mount-lebanon",
+    "order": 2,
+    "colour": "#0a8fae",
+    "mapSide": "left",
+    "labelEn": "Mount Lebanon",
+    "labelAr": "جبل لبنان"
+  },
+  {
+    "id": "north",
+    "order": 3,
+    "colour": "#7a64c0",
+    "mapSide": "right",
+    "labelEn": "Tripoli and the North",
+    "labelAr": "طرابلس والشمال"
+  },
+  {
+    "id": "south",
+    "order": 4,
+    "colour": "#3f9f70",
+    "mapSide": "left",
+    "labelEn": "Sidon and the South",
+    "labelAr": "صيدا والجنوب"
+  },
+  {
+    "id": "bekaa",
+    "order": 5,
+    "colour": "#d96565",
+    "mapSide": "right",
+    "labelEn": "Bekaa",
+    "labelAr": "البقاع"
+  }
+]

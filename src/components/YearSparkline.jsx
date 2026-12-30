@@ -1,8 +1,9 @@
+import { SITE } from '../content/index.js';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
+import { format } from '../i18n/translations.js';
 import { licences } from '../lib/licences.js';
 
-const FIRST_YEAR = 2000;
-const LAST_YEAR = 2025;
+const { first: FIRST_YEAR, last: LAST_YEAR } = SITE.years;
 
 /** Small bars of licences per year. Shown only when the licences span more than one year. */
 export function YearSparkline({ members }) {
@@ -32,7 +33,7 @@ export function YearSparkline({ members }) {
       </div>
       <div className="sparkline-scale">
         <span>{FIRST_YEAR}</span>
-        <span dir="auto">{hasSinglePeak && text.stage.peak(peakYear, highest)}</span>
+        <span dir="auto">{hasSinglePeak && format(text.stage.peak, { year: peakYear, count: highest })}</span>
         <span>{LAST_YEAR}</span>
       </div>
     </>

@@ -24,7 +24,7 @@ const HOVER_REACH = { group: 9, licence: 6 };
  * The dots are drawn on a canvas by DotEngine. Names, numbers and buttons are HTML on top.
  *
  * Props
- *  id            section id, also the key of its words in translations.js
+ *  id            section id, also the key of its words in i18n/en.json and ar.json
  *  buildLayout   a function from src/layouts
  *  colourBy      'kind' or 'governorate'
  *  hasLegend     shows the kinds under the chart; clicking one lights only that kind

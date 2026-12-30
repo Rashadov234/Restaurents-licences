@@ -1,0 +1,202 @@
+[
+  {
+    "id": "metn",
+    "order": 1,
+    "governorateId": "mount-lebanon",
+    "mapSide": "left",
+    "labelEn": "Metn",
+    "labelAr": "المتن"
+  },
+  {
+    "id": "jbeil",
+    "order": 2,
+    "governorateId": "mount-lebanon",
+    "mapSide": "left",
+    "labelEn": "Jbeil",
+    "labelAr": "جبيل"
+  },
+  {
+    "id": "zahle",
+    "order": 3,
+    "governorateId": "bekaa",
+    "mapSide": "right",
+    "labelEn": "Zahle",
+    "labelAr": "زحلة"
+  },
+  {
+    "id": "aley",
+    "order": 4,
+    "governorateId": "mount-lebanon",
+    "mapSide": "left",
+    "labelEn": "Aley",
+    "labelAr": "عاليه"
+  },
+  {
+    "id": "baabda",
+    "order": 5,
+    "governorateId": "mount-lebanon",
+    "mapSide": "right",
+    "labelEn": "Baabda",
+    "labelAr": "بعبدا"
+  },
+  {
+    "id": "keserwan",
+    "order": 6,
+    "governorateId": "mount-lebanon",
+    "mapSide": "left",
+    "labelEn": "Keserwan",
+    "labelAr": "كسروان"
+  },
+  {
+    "id": "batroun",
+    "order": 7,
+    "governorateId": "north",
+    "mapSide": "left",
+    "labelEn": "Batroun",
+    "labelAr": "البترون"
+  },
+  {
+    "id": "koura",
+    "order": 8,
+    "governorateId": "north",
+    "mapSide": "left",
+    "labelEn": "Koura",
+    "labelAr": "الكورة"
+  },
+  {
+    "id": "west-bekaa",
+    "order": 9,
+    "governorateId": "bekaa",
+    "mapSide": "right",
+    "labelEn": "West Bekaa",
+    "labelAr": "البقاع الغربي"
+  },
+  {
+    "id": "chouf",
+    "order": 10,
+    "governorateId": "mount-lebanon",
+    "mapSide": "left",
+    "labelEn": "Chouf",
+    "labelAr": "الشوف"
+  },
+  {
+    "id": "zgharta",
+    "order": 11,
+    "governorateId": "north",
+    "mapSide": "right",
+    "labelEn": "Zgharta",
+    "labelAr": "زغرتا"
+  },
+  {
+    "id": "akkar",
+    "order": 12,
+    "governorateId": "north",
+    "mapSide": "right",
+    "labelEn": "Akkar",
+    "labelAr": "عكار"
+  },
+  {
+    "id": "bsharri",
+    "order": 13,
+    "governorateId": "north",
+    "mapSide": "right",
+    "labelEn": "Bsharri",
+    "labelAr": "بشري"
+  },
+  {
+    "id": "tripoli",
+    "order": 14,
+    "governorateId": "north",
+    "mapSide": "left",
+    "labelEn": "Tripoli",
+    "labelAr": "طرابلس"
+  },
+  {
+    "id": "minieh-danniyeh",
+    "order": 15,
+    "governorateId": "north",
+    "mapSide": "right",
+    "labelEn": "Minieh-Danniyeh",
+    "labelAr": "المنية الضنية"
+  },
+  {
+    "id": "saida",
+    "order": 16,
+    "governorateId": "south",
+    "mapSide": "left",
+    "labelEn": "Saida",
+    "labelAr": "صيدا"
+  },
+  {
+    "id": "baalbek",
+    "order": 17,
+    "governorateId": "bekaa",
+    "mapSide": "right",
+    "labelEn": "Baalbek",
+    "labelAr": "بعلبك"
+  },
+  {
+    "id": "jezzine",
+    "order": 18,
+    "governorateId": "south",
+    "mapSide": "right",
+    "labelEn": "Jezzine",
+    "labelAr": "جزين"
+  },
+  {
+    "id": "marjayoun",
+    "order": 19,
+    "governorateId": "south",
+    "mapSide": "right",
+    "labelEn": "Marjayoun",
+    "labelAr": "مرجعيون"
+  },
+  {
+    "id": "rashaya",
+    "order": 20,
+    "governorateId": "bekaa",
+    "mapSide": "right",
+    "labelEn": "Rashaya",
+    "labelAr": "راشيا"
+  },
+  {
+    "id": "hasbaya",
+    "order": 21,
+    "governorateId": "south",
+    "mapSide": "right",
+    "labelEn": "Hasbaya",
+    "labelAr": "حاصبيا"
+  },
+  {
+    "id": "bint-jbeil",
+    "order": 22,
+    "governorateId": "south",
+    "mapSide": "left",
+    "labelEn": "Bint Jbeil",
+    "labelAr": "بنت جبيل"
+  },
+  {
+    "id": "nabatieh",
+    "order": 23,
+    "governorateId": "south",
+    "mapSide": "left",
+    "labelEn": "Nabatieh",
+    "labelAr": "النبطية"
+  },
+  {
+    "id": "sour",
+    "order": 24,
+    "governorateId": "south",
+    "mapSide": "left",
+    "labelEn": "Sour",
+    "labelAr": "صور"
+  },
+  {
+    "id": "beirut",
+    "order": 25,
+    "governorateId": "beirut",
+    "mapSide": "left",
+    "labelEn": "Beirut",
+    "labelAr": "بيروت"
+  }
+]

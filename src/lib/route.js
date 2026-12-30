@@ -2,15 +2,17 @@
 // No React Router: the History API and one event are enough for two languages and two pages.
 
 import { useSyncExternalStore } from 'react';
+import { SITE } from '../content/index.js';
 
-const LANGUAGES = ['en', 'ar'];
+
+const LANGUAGES = SITE.languages;
 
 const ROUTE_CHANGE = 'routechange';
 
-/** Reads { language, page } from a path such as /ar/registry. Anything unknown falls back to English, home. */
+/** Reads { language, page } from a path such as /ar/registry. Anything unknown falls back to the default language, home. */
 function parsePath(pathname) {
   const [first = '', second = ''] = pathname.split('/').filter(Boolean);
-  const language = LANGUAGES.includes(first) ? first : 'en';
+  const language = LANGUAGES.includes(first) ? first : SITE.defaultLanguage;
   const page = second === 'registry' ? 'registry' : 'home';
   return { language, page };
 }

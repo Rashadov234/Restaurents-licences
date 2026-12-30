@@ -1,10 +1,9 @@
-import { DISTRICTS, GOVERNORATES } from '../data/categories.js';
-import { LEBANON_OUTLINE } from '../data/lebanonOutline.js';
+import { DISTRICTS, GOVERNORATES, MAP_OUTLINE } from '../content/index.js';
 import { indexesWhere, licences } from '../lib/licences.js';
 
 // Size of the map in map units (see mapX and mapY in licences.json).
-const MAP_WIDTH = 1.27;
-const MAP_HEIGHT = 1.665;
+const MAP_WIDTH = MAP_OUTLINE.width;
+const MAP_HEIGHT = MAP_OUTLINE.height;
 const MAP_TOP = 8;
 const DOT_RADIUS = 0.0083;
 
@@ -45,7 +44,7 @@ export function placesLayout(view, { width, height, isPhone }) {
   }));
 
   const decorations = [
-    { type: 'outline', path: LEBANON_OUTLINE, x: mapLeft, y: MAP_TOP, scale: scale / 100, colour: '#dcebf1' },
+    { type: 'outline', path: MAP_OUTLINE.path, x: mapLeft, y: MAP_TOP, scale: scale / MAP_OUTLINE.unit, colour: '#dcebf1' },
   ];
 
   const isByGovernorate = view === 'governorate';

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "years",
+    "order": 1,
+    "sectionId": "years"
+  },
+  {
+    "id": "kindsAndStars",
+    "order": 2,
+    "sectionId": "kinds"
+  },
+  {
+    "id": "landlords",
+    "order": 3,
+    "sectionId": "landlords"
+  }
+]

@@ -1,5 +1,4 @@
-import records from '../data/licences.json';
-import { DISTRICTS, GOVERNORATES, KINDS, LICENCE_LETTERS, findById } from '../data/categories.js';
+import { DISTRICTS, GOVERNORATES, KINDS, LICENCE_LETTERS, LICENCE_RECORDS, findById } from '../content/index.js';
 import { formatShortDate } from './dates.js';
 import { normaliseText } from './searchText.js';
 
@@ -18,7 +17,7 @@ const letterOf = (licenceNumber) => {
  * `index` is the licence's position in this list. It never changes, so the rest of
  * the code refers to a licence by its index.
  */
-export const licences = records.map((record, index) => {
+export const licences = LICENCE_RECORDS.map((record, index) => {
   const districtLabel = findById(DISTRICTS, record.district).label;
   return {
     ...record,
@@ -26,7 +25,6 @@ export const licences = records.map((record, index) => {
     year: Number(record.issuedOn.slice(0, 4)),
     governorate: governorateOf(record.district),
     letter: letterOf(record.number),
-    // Text the "find a place" box looks in, after the name itself.
     // Text the registry's search box looks in.
     registryText: normaliseText(
       [

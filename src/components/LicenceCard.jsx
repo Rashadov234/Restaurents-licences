@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 
-import { KINDS, LICENCE_LETTERS, findById } from '../data/categories.js';
-import { STAR_PATH } from '../data/shapes.js';
+import { KINDS, LICENCE_LETTERS, findById } from '../content/index.js';
+import { STAR_PATH } from '../lib/star.js';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import { formatLongDate } from '../lib/dates.js';
 import { licences } from '../lib/licences.js';

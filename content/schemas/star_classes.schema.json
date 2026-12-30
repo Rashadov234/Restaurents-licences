@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "star_classes.schema.json",
+  "title": "star_classes",
+  "description": "A licence's class.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": { "type": "integer", "minimum": 0, "maximum": 5, "description": "The number of stars; 0 means no star class" },
+      "order": { "$ref": "common.schema.json#/definitions/order" },
+      "labelEn": { "$ref": "common.schema.json#/definitions/label" },
+      "labelAr": { "$ref": "common.schema.json#/definitions/label" }
+    },
+    "required": ["id", "order", "labelEn", "labelAr"],
+    "additionalProperties": false
+  }
+}

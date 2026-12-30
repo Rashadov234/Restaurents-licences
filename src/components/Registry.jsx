@@ -1,13 +1,15 @@
 import { useMemo, useRef, useState } from 'react';
 
+import { SITE } from '../content/index.js';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
+import { format } from '../i18n/translations.js';
 import { NO_FILTERS, filterLicences, sortLicences } from '../lib/registry.js';
 import { scrollBehaviour } from '../lib/viewport.js';
 import { Pagination } from './Pagination.jsx';
 import { RegistryFilters } from './RegistryFilters.jsx';
 import { RegistryTable } from './RegistryTable.jsx';
 
-const ROWS_PER_PAGE = 25;
+const ROWS_PER_PAGE = SITE.registry.rowsPerPage;
 
 /** The table of all licences, with search, filters, sorting and pages. */
 export function Registry({ onOpenCard }) {
@@ -76,7 +78,7 @@ export function Registry({ onOpenCard }) {
         </div>
 
         <div className="registry-bar">
-          <p>{!isEmpty && <bdi>{words.rows(firstRow + 1, firstRow + visibleRows.length, results.length)}</bdi>}</p>
+          <p>{!isEmpty && <bdi>{format(words.rows, { first: firstRow + 1, last: firstRow + visibleRows.length, total: results.length })}</bdi>}</p>
           <Pagination page={page} pageCount={pageCount} onChange={goToPage} />
         </div>
       </div>

@@ -1,7 +1,10 @@
-# Lebanon's tourism licences
+# Lebanon's restaurant licences
 
-An interactive page about 663 tourism licences in Lebanon, 2000 to 2025, in English and Arabic.
-Built with React and Vite. There is no server and no database: the data is a JSON file.
+An interactive page about 663 restaurant, café and nightlife licences in Lebanon, 2000 to 2025,
+in English (`/en/`) and Arabic (`/ar/`), with the full registry at `/en/registry` and `/ar/registry`.
+Built with React and Vite. There is no server and no database: all data is JSON in `content/data/`,
+one file per table and one object per row, so a database or CMS can take it over later (see
+`content/README.md` for the data model).
 
 ## Run it in VS Code
 
@@ -20,8 +23,9 @@ npm run dev
 | Command           | What it does                              |
 | ----------------- | ----------------------------------------- |
 | `npm run dev`     | Runs the page and reloads it as you edit  |
-| `npm run build`   | Creates the finished site in `dist/`      |
+| `npm run build`   | Checks the content, then creates the finished site in `dist/` |
 | `npm run preview` | Shows the finished site on your computer  |
+| `npm run check:data` | Checks the data in `content/` against its data model |
 
 ## Upload it to Vercel
 
@@ -34,12 +38,14 @@ to publish.
 ## Where things are
 
 ```
+content/           All the data: tables in data/, the model in model.json, a schema per table (see content/README.md)
+scripts/           check-data.mjs, which checks the data
 src/
   App.jsx          The page: which sections it has and what is open or followed
   main.jsx         Starts React and loads the styles
 
-  data/            licences.json, the lists licences are grouped by, the map outline, the shapes
-  i18n/            All the words in English and Arabic, and the language switch
+  content/         index.js, the only module that reads content/; it joins the tables for the app
+  i18n/            The language switch, and filling in text templates
   components/      One file per piece of the page
   hooks/           Works out a section's layout, and when a section is first seen
   layouts/         Where every dot goes in each chart (see layouts/README.md)
@@ -60,27 +66,18 @@ src/
 
 | To change                          | Edit                                        |
 | ---------------------------------- | ------------------------------------------- |
-| Any text                           | `src/i18n/translations.js`                  |
-| Colours of kinds and governorates  | `src/data/categories.js`                    |
+| Any text                           | its row in `content/data/ui_strings.json`   |
+| Colours of kinds and governorates  | `content/data/kinds.json` and `governorates.json` |
 | Colours of the page                | the variables at the top of `styles/base.css` |
-| A licence                          | `src/data/licences.json`                    |
-| The order of the sections          | `SECTION_IDS` and `<main>` in `src/App.jsx` |
+| A licence                          | its row in `content/data/licences.json`     |
+| The links under the banner         | `content/data/navigation_links.json`        |
+| The order of the sections          | `<main>` in `src/App.jsx`                   |
 
-The headlines, "of 663" and the numbers in the notes are written text. If you add or remove licences,
-update them in `translations.js`.
+The headlines and "All 663 licences" are written text. If you add or remove licences, update them
+in `content/data/ui_strings.json`.
 
-### Fields in licences.json
+### The data
 
-| Field                | Meaning                                                             |
-| -------------------- | ------------------------------------------------------------------- |
-| `number`, `issuedOn` | Licence number and date (YYYY-MM-DD)                                |
-| `name`, `type`       | Name as written, and the type word in it                            |
-| `kind`               | Group of types, an id from `KINDS`                                  |
-| `className`, `stars` | Class as written, and its number of stars (0 = none)                |
-| `investor`           | Investor as written                                                 |
-| `investorKey`        | The same name without "ش م ل" and similar, to match one company     |
-| `owner`, `landlord`  | Property owner as written, and its group, an id from `LANDLORDS`    |
-| `town`, `district`   | Town as written, and its district, an id from `DISTRICTS`           |
-| `street`, `scanPage` | Street, and the page in the scanned document                        |
-| `readingNote`        | What is hard to read in the scan, "Arabic / English"                |
-| `mapX`, `mapY`       | Position of the dot on the map (approximate, crowded dots spread out) |
+The tables, their keys and how they link, the rules ids follow, and how to move the data to a
+database or CMS are in `content/README.md`. Every column is described in `content/schemas/`, and
+the keys in `content/model.json`.

@@ -1,0 +1,17 @@
+[
+  {
+    "key": "firstYear",
+    "value": 2000,
+    "description": "First year on the year chart"
+  },
+  {
+    "key": "lastYear",
+    "value": 2025,
+    "description": "Last year on the year chart"
+  },
+  {
+    "key": "registryRowsPerPage",
+    "value": 25,
+    "description": "Licences on one page of the registry"
+  }
+]

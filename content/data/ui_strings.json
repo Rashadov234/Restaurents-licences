@@ -1,0 +1,352 @@
+[
+  {
+    "key": "documentTitle",
+    "en": "Lebanon's restaurant licences",
+    "ar": "رخص المطاعم في لبنان"
+  },
+  {
+    "key": "languageSwitch",
+    "en": "العربية",
+    "ar": "English"
+  },
+  {
+    "key": "pageTitle",
+    "en": "Lebanon's restaurant licences nearly stopped after 2019",
+    "ar": "رخص المطاعم في لبنان شبه توقفت بعد 2019"
+  },
+  {
+    "key": "registryLink.title",
+    "en": "The full registry",
+    "ar": "السجل الكامل"
+  },
+  {
+    "key": "registryLink.note",
+    "en": "All 663 licences. Search, filter and sort.",
+    "ar": "كل الرخص الـ663. ابحث وصفِّ ورتّب."
+  },
+  {
+    "key": "registryLink.open",
+    "en": "Open page",
+    "ar": "افتح الصفحة"
+  },
+  {
+    "key": "crumbs.label",
+    "en": "Breadcrumb",
+    "ar": "مسار التنقل"
+  },
+  {
+    "key": "crumbs.arrow",
+    "en": "←",
+    "ar": "→"
+  },
+  {
+    "key": "crumbs.back",
+    "en": "Back",
+    "ar": "رجوع"
+  },
+  {
+    "key": "crumbs.home",
+    "en": "Home",
+    "ar": "الرئيسية"
+  },
+  {
+    "key": "navigation.years",
+    "en": "Years",
+    "ar": "السنوات"
+  },
+  {
+    "key": "navigation.kindsAndStars",
+    "en": "Kinds and stars",
+    "ar": "الأنواع والنجوم"
+  },
+  {
+    "key": "navigation.landlords",
+    "en": "Landlords",
+    "ar": "المالكون"
+  },
+  {
+    "key": "sections.years.title",
+    "en": "From 60 licences in 2007 to a single one in 2025",
+    "ar": "من 60 رخصة في 2007 إلى رخصة واحدة في 2025"
+  },
+  {
+    "key": "sections.years.subtitle",
+    "en": "The source has no list for 2020 or 2024. Click a year to pour its licences out, or a kind below the chart to see only that kind.",
+    "ar": "لا يتضمن المستند لائحة لعامي 2020 و2024. اضغط على سنة لعرض رخصها، أو على نوع تحت الرسم لعرضه وحده."
+  },
+  {
+    "key": "sections.years.back",
+    "en": "Back to all years",
+    "ar": "العودة إلى كل السنوات"
+  },
+  {
+    "key": "sections.kinds.title",
+    "en": "Two in every three licences are for restaurants",
+    "ar": "رخصتان من كل ثلاث هما لمطاعم"
+  },
+  {
+    "key": "sections.kinds.subtitle",
+    "en": "Each bar counts the licences of one kind, so the longer the bar, the more licences of that kind.",
+    "ar": "كل شريط يعدّ رخص نوع واحد، فكلما طال الشريط زاد عدد رخص هذا النوع."
+  },
+  {
+    "key": "sections.kinds.back",
+    "en": "Back to all kinds",
+    "ar": "العودة إلى كل الأنواع"
+  },
+  {
+    "key": "sections.places.title",
+    "en": "Mount Lebanon has more licences than all the other governorates combined",
+    "ar": "في جبل لبنان رخص أكثر من كل المحافظات الأخرى مجتمعة"
+  },
+  {
+    "key": "sections.places.subtitle",
+    "en": "Each dot is one licence, coloured by governorate. Choose how to read the map, then click a name to see its licences. Crowded dots push each other aside, so positions are approximate.",
+    "ar": "كل نقطة هي رخصة واحدة، ولونها بحسب المحافظة. اختر طريقة قراءة الخريطة ثم اضغط على اسم لعرض رخصه. تتدافع النقاط حيث تزدحم البلدة، لذلك المواقع تقريبية."
+  },
+  {
+    "key": "sections.places.back",
+    "en": "Back to the map",
+    "ar": "العودة إلى الخريطة"
+  },
+  {
+    "key": "sections.stars.title",
+    "en": "Only three places on the list carry five stars",
+    "ar": "ثلاثة أماكن فقط في اللائحة تحمل خمس نجوم"
+  },
+  {
+    "key": "sections.stars.subtitle",
+    "en": "Nearly half of all licences are two-star. Each bar is split by kind. Click a kind below to see only that kind.",
+    "ar": "نصف الرخص تقريباً من فئة نجمتين. كل شريط مقسّم بحسب النوع. اضغط على نوع في الأسفل لعرضه وحده."
+  },
+  {
+    "key": "sections.stars.back",
+    "en": "Back to all stars",
+    "ar": "العودة إلى كل النجوم"
+  },
+  {
+    "key": "sections.landlords.title",
+    "en": "One licence in seven stands on church or waqf property",
+    "ar": "رخصة من كل سبع تقوم على عقار تابع لوقف أو كنيسة أو دير"
+  },
+  {
+    "key": "sections.landlords.subtitle",
+    "en": "The owner column names monasteries, parishes, religious schools and Islamic endowments. Click a kind below to see only that kind.",
+    "ar": "يذكر عمود المالك أديرة ورعايا ومدارس دينية وأوقافاً إسلامية. اضغط على نوع في الأسفل لعرضه وحده."
+  },
+  {
+    "key": "sections.landlords.back",
+    "en": "Back to all landlords",
+    "ar": "العودة إلى كل المالكين"
+  },
+  {
+    "key": "mapViews.governorate",
+    "en": "By governorate",
+    "ar": "حسب المحافظة"
+  },
+  {
+    "key": "mapViews.district",
+    "en": "By district and town",
+    "ar": "حسب القضاء والبلدة"
+  },
+  {
+    "key": "stage.noList",
+    "en": "no list",
+    "ar": "لا لائحة"
+  },
+  {
+    "key": "stage.ofTotal",
+    "en": "of 663",
+    "ar": "من 663"
+  },
+  {
+    "key": "stage.licencesByYear",
+    "en": "Licences by year",
+    "ar": "الرخص حسب السنة"
+  },
+  {
+    "key": "stage.following",
+    "en": "Following: ",
+    "ar": "قيد التتبّع: "
+  },
+  {
+    "key": "stage.stopFollowing",
+    "en": "Stop following",
+    "ar": "أوقف التتبّع"
+  },
+  {
+    "key": "stage.peak",
+    "en": "Peak {year}: {count}",
+    "ar": "الذروة {year}: {count}"
+  },
+  {
+    "key": "card.licence",
+    "en": "Licence",
+    "ar": "رخصة"
+  },
+  {
+    "key": "card.close",
+    "en": "Close",
+    "ar": "إغلاق"
+  },
+  {
+    "key": "card.issued",
+    "en": "Issued",
+    "ar": "التاريخ"
+  },
+  {
+    "key": "card.starClass",
+    "en": "Class",
+    "ar": "التصنيف"
+  },
+  {
+    "key": "card.letter",
+    "en": "Licence letter",
+    "ar": "حرف الرخصة"
+  },
+  {
+    "key": "card.town",
+    "en": "Town",
+    "ar": "البلدة"
+  },
+  {
+    "key": "card.street",
+    "en": "Street",
+    "ar": "الشارع"
+  },
+  {
+    "key": "card.investor",
+    "en": "Investor",
+    "ar": "المستثمر"
+  },
+  {
+    "key": "card.owner",
+    "en": "Property owner",
+    "ar": "مالك العقار"
+  },
+  {
+    "key": "card.hardToRead",
+    "en": "Hard to read in the scan: ",
+    "ar": "صعب القراءة في المستند: "
+  },
+  {
+    "key": "card.follow",
+    "en": "Follow this dot",
+    "ar": "تتبّع هذه النقطة"
+  },
+  {
+    "key": "registry.title",
+    "en": "The full registry",
+    "ar": "السجل الكامل"
+  },
+  {
+    "key": "registry.intro",
+    "en": "Every licence in the document, with every column as written. Search, filter or sort, then open a row for its card.",
+    "ar": "كل الرخص الواردة في المستند، بكل أعمدتها كما كُتبت. ابحث أو صفِّ أو رتّب، ثم افتح بطاقة أي سطر."
+  },
+  {
+    "key": "registry.filters.query",
+    "en": "Search all columns",
+    "ar": "ابحث في كل الأعمدة"
+  },
+  {
+    "key": "registry.filters.kind",
+    "en": "Kind",
+    "ar": "النوع"
+  },
+  {
+    "key": "registry.filters.year",
+    "en": "Year",
+    "ar": "السنة"
+  },
+  {
+    "key": "registry.filters.district",
+    "en": "District",
+    "ar": "القضاء"
+  },
+  {
+    "key": "registry.filters.landlord",
+    "en": "Property owner",
+    "ar": "مالك العقار"
+  },
+  {
+    "key": "registry.filters.any",
+    "en": "All",
+    "ar": "الكل"
+  },
+  {
+    "key": "registry.sortBy",
+    "en": "Sort by",
+    "ar": "الترتيب"
+  },
+  {
+    "key": "registry.empty",
+    "en": "No licence matches these filters. Clear one to see more.",
+    "ar": "لا رخص تطابق هذه التصفية. امسح أحد الخيارات."
+  },
+  {
+    "key": "registry.hardToRead",
+    "en": "Hard to read",
+    "ar": "صعب القراءة"
+  },
+  {
+    "key": "registry.previousPage",
+    "en": "Previous page",
+    "ar": "الصفحة السابقة"
+  },
+  {
+    "key": "registry.nextPage",
+    "en": "Next page",
+    "ar": "الصفحة التالية"
+  },
+  {
+    "key": "registry.columns.number",
+    "en": "Number",
+    "ar": "رقم الاجازة"
+  },
+  {
+    "key": "registry.columns.issuedOn",
+    "en": "Issued",
+    "ar": "التاريخ"
+  },
+  {
+    "key": "registry.columns.name",
+    "en": "Establishment",
+    "ar": "اسم المؤسسة"
+  },
+  {
+    "key": "registry.columns.type",
+    "en": "Type",
+    "ar": "النوع"
+  },
+  {
+    "key": "registry.columns.className",
+    "en": "Class",
+    "ar": "التصنيف"
+  },
+  {
+    "key": "registry.columns.investor",
+    "en": "Investor",
+    "ar": "المستثمر"
+  },
+  {
+    "key": "registry.columns.owner",
+    "en": "Property owner",
+    "ar": "مالك العقار"
+  },
+  {
+    "key": "registry.columns.town",
+    "en": "Town",
+    "ar": "المدينة"
+  },
+  {
+    "key": "registry.columns.street",
+    "en": "Street",
+    "ar": "الشارع"
+  },
+  {
+    "key": "registry.rows",
+    "en": "{first}–{last} of {total}",
+    "ar": "{first}–{last} من {total}"
+  }
+]

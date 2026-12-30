@@ -1,0 +1,22 @@
+[
+  {
+    "id": "places",
+    "showsFollowedLicence": true
+  },
+  {
+    "id": "years",
+    "showsFollowedLicence": true
+  },
+  {
+    "id": "kinds",
+    "showsFollowedLicence": false
+  },
+  {
+    "id": "stars",
+    "showsFollowedLicence": true
+  },
+  {
+    "id": "landlords",
+    "showsFollowedLicence": true
+  }
+]

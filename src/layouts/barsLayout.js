@@ -1,4 +1,4 @@
-import { KINDS, LANDLORDS, STAR_CLASSES, findById } from '../data/categories.js';
+import { KINDS, LANDLORDS, SITE, STAR_CLASSES, findById } from '../content/index.js';
 import { indexesWhere, licences } from '../lib/licences.js';
 
 const TICK_STEP = 100;
@@ -95,7 +95,7 @@ function barsLayout(rows, { width, height, isPhone, language }) {
   return { targets, groups: [], decorations, rows: labelledRows, ticks };
 }
 
-const KIND_ROWS = ['restaurants', 'snacks', 'cafes', 'nightlife', 'juice', 'guesthouses'].map((id) => ({
+const KIND_ROWS = SITE.kindsChart.order.map((id) => ({
   id,
   label: findById(KINDS, id).label,
   members: indexesWhere((licence) => licence.kind === id),

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "beirut",
+    "order": 1,
+    "letter": "ب",
+    "labelEn": "Beirut (ب)",
+    "labelAr": "بيروت (ب)"
+  },
+  {
+    "id": "mount-lebanon",
+    "order": 2,
+    "letter": "ج",
+    "labelEn": "Mount Lebanon (ج)",
+    "labelAr": "جبل لبنان (ج)"
+  },
+  {
+    "id": "tripoli",
+    "order": 3,
+    "letter": "ط",
+    "labelEn": "Tripoli (ط)",
+    "labelAr": "طرابلس (ط)"
+  },
+  {
+    "id": "south",
+    "order": 4,
+    "letter": "ص",
+    "labelEn": "Sidon and the South (ص)",
+    "labelAr": "صيدا والجنوب (ص)"
+  },
+  {
+    "id": "none",
+    "order": 5,
+    "letter": null,
+    "labelEn": "No letter",
+    "labelAr": "بلا حرف"
+  }
+]

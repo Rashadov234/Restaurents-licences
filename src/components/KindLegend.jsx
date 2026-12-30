@@ -1,4 +1,4 @@
-import { KINDS } from '../data/categories.js';
+import { KINDS } from '../content/index.js';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 
 /** The colour of each kind. Clicking one lights only that kind; clicking it again lights all. */

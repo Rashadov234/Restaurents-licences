@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import { SITE } from './content/index.js';
 import { Crumbs } from './components/Crumbs.jsx';
 import { DotSection } from './components/DotSection.jsx';
 import { Header } from './components/Header.jsx';
@@ -14,15 +15,11 @@ import { yearsLayout } from './layouts/yearsLayout.js';
 import { navigate, pathFor, useRoute } from './lib/route.js';
 import { scrollBehaviour } from './lib/viewport.js';
 
-// The links under the banner, and the section each one scrolls to.
-const JUMP_LINKS = [
-  { id: 'years', target: 'years' },
-  { id: 'kindsAndStars', target: 'kinds' },
-  { id: 'landlords', target: 'landlords' },
-];
+// The links under the banner, each with the section it scrolls to.
+const JUMP_LINKS = SITE.navigation;
 
 // Sections that do not show the followed licence.
-const UNFOLLOWED_SECTIONS = new Set(['kinds']);
+const UNFOLLOWED_SECTIONS = new Set(SITE.sectionsWithoutFollowedLicence);
 
 const scrollToSection = (id) => document.getElementById(id)?.scrollIntoView({ behavior: scrollBehaviour() });
 

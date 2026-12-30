@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "languages.schema.json",
+  "title": "languages",
+  "description": "The languages of the site. The address /en/ or /ar/ picks one.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": { "type": "string", "pattern": "^[a-z]{2}$", "description": "Language code, also the column name in ui_strings" },
+      "order": { "$ref": "common.schema.json#/definitions/order" },
+      "name": { "type": "string", "minLength": 1, "description": "The language's name in itself" },
+      "direction": { "enum": ["ltr", "rtl"] },
+      "isDefault": { "type": "boolean", "description": "Used for addresses without a language. Exactly one row is true." }
+    },
+    "required": ["id", "order", "name", "direction", "isDefault"],
+    "additionalProperties": false
+  }
+}

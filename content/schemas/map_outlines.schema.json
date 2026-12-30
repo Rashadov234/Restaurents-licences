@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "map_outlines.schema.json",
+  "title": "map_outlines",
+  "description": "The border drawn on the map. A licence at (mapX, mapY) sits at (mapX × unit, mapY × unit) on the path.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": { "$ref": "common.schema.json#/definitions/slug" },
+      "unit": { "type": "number", "exclusiveMinimum": 0, "description": "Path units in one map unit" },
+      "width": { "type": "number", "exclusiveMinimum": 0, "description": "Width of the map, in map units" },
+      "height": { "type": "number", "exclusiveMinimum": 0, "description": "Height of the map, in map units" },
+      "path": { "type": "string", "pattern": "^M", "description": "An SVG path" }
+    },
+    "required": ["id", "unit", "width", "height", "path"],
+    "additionalProperties": false
+  }
+}

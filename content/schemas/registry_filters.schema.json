@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "registry_filters.schema.json",
+  "title": "registry_filters",
+  "description": "The drop-down filters of the registry. Their names are in ui_strings under registry.filters.<id>.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": { "enum": ["kind", "year", "district", "landlord"] },
+      "order": { "$ref": "common.schema.json#/definitions/order" }
+    },
+    "required": ["id", "order"],
+    "additionalProperties": false
+  }
+}

@@ -1,4 +1,4 @@
-import { DISTRICTS, KINDS, findById } from '../data/categories.js';
+import { DISTRICTS, KINDS, findById } from '../content/index.js';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import { formatShortDate } from '../lib/dates.js';
 import { COLUMNS } from '../lib/registry.js';

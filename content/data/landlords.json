@@ -1,0 +1,38 @@
+[
+  {
+    "id": "investor",
+    "order": 1,
+    "labelEn": "The investor owns it",
+    "labelAr": "المستثمر هو المالك"
+  },
+  {
+    "id": "religious",
+    "order": 2,
+    "labelEn": "Church and waqf property",
+    "labelAr": "أوقاف وأديرة وكنائس"
+  },
+  {
+    "id": "private",
+    "order": 3,
+    "labelEn": "Private owners",
+    "labelAr": "مالكون أفراد"
+  },
+  {
+    "id": "company",
+    "order": 4,
+    "labelEn": "Property companies",
+    "labelAr": "شركات"
+  },
+  {
+    "id": "public",
+    "order": 5,
+    "labelEn": "Public bodies",
+    "labelAr": "بلديات وجمعيات"
+  },
+  {
+    "id": "not-stated",
+    "order": 6,
+    "labelEn": "Not stated",
+    "labelAr": "غير مذكور"
+  }
+]

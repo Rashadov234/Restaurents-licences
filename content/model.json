@@ -1,0 +1,125 @@
+{
+  "name": "Lebanon restaurant licences",
+  "description": "The data model of the site. Every table is a JSON file in data/: an array of rows, each row an object of columns. Every row has a primary key. A foreign key column holds the primary key of a row in another table.",
+  "tables": [
+    {
+      "name": "licences",
+      "description": "One licence from the ministry's scanned list.",
+      "file": "data/licences.json",
+      "primaryKey": "id",
+      "orderBy": "sourceRow",
+      "foreignKeys": [
+        { "column": "kindId", "references": "kinds.id" },
+        { "column": "starClassId", "references": "star_classes.id" },
+        { "column": "landlordId", "references": "landlords.id" },
+        { "column": "districtId", "references": "districts.id" }
+      ]
+    },
+    {
+      "name": "kinds",
+      "description": "What a place serves.",
+      "file": "data/kinds.json",
+      "primaryKey": "id",
+      "orderBy": "order",
+      "unique": ["order", "chartOrder"]
+    },
+    {
+      "name": "star_classes",
+      "description": "A licence's class. The id is the number of stars; 0 means no star class.",
+      "file": "data/star_classes.json",
+      "primaryKey": "id",
+      "orderBy": "order",
+      "unique": ["order"]
+    },
+    {
+      "name": "landlords",
+      "description": "Who owns the building, read from the owner column.",
+      "file": "data/landlords.json",
+      "primaryKey": "id",
+      "orderBy": "order",
+      "unique": ["order"]
+    },
+    {
+      "name": "governorates",
+      "description": "A region on the map.",
+      "file": "data/governorates.json",
+      "primaryKey": "id",
+      "orderBy": "order",
+      "unique": ["order"]
+    },
+    {
+      "name": "districts",
+      "description": "A district (قضاء) and the governorate it is in.",
+      "file": "data/districts.json",
+      "primaryKey": "id",
+      "orderBy": "order",
+      "unique": ["order"],
+      "foreignKeys": [{ "column": "governorateId", "references": "governorates.id" }]
+    },
+    {
+      "name": "licence_letters",
+      "description": "The Arabic letter at the start of a licence number.",
+      "file": "data/licence_letters.json",
+      "primaryKey": "id",
+      "orderBy": "order",
+      "unique": ["order", "letter"]
+    },
+    {
+      "name": "languages",
+      "description": "The languages of the site. Exactly one is the default.",
+      "file": "data/languages.json",
+      "primaryKey": "id",
+      "orderBy": "order",
+      "unique": ["order"]
+    },
+    {
+      "name": "sections",
+      "description": "The charts of the home page.",
+      "file": "data/sections.json",
+      "primaryKey": "id"
+    },
+    {
+      "name": "navigation_links",
+      "description": "The links under the banner, each scrolling to a section.",
+      "file": "data/navigation_links.json",
+      "primaryKey": "id",
+      "orderBy": "order",
+      "unique": ["order"],
+      "foreignKeys": [{ "column": "sectionId", "references": "sections.id" }]
+    },
+    {
+      "name": "registry_columns",
+      "description": "The columns of the registry table, in order.",
+      "file": "data/registry_columns.json",
+      "primaryKey": "id",
+      "orderBy": "order",
+      "unique": ["order"]
+    },
+    {
+      "name": "registry_filters",
+      "description": "The drop-down filters of the registry, in order.",
+      "file": "data/registry_filters.json",
+      "primaryKey": "id",
+      "orderBy": "order",
+      "unique": ["order"]
+    },
+    {
+      "name": "settings",
+      "description": "Single values for the site, as key and value.",
+      "file": "data/settings.json",
+      "primaryKey": "key"
+    },
+    {
+      "name": "map_outlines",
+      "description": "The border drawn on the map.",
+      "file": "data/map_outlines.json",
+      "primaryKey": "id"
+    },
+    {
+      "name": "ui_strings",
+      "description": "Every word of the interface: one row per key, one column per language.",
+      "file": "data/ui_strings.json",
+      "primaryKey": "key"
+    }
+  ]
+}

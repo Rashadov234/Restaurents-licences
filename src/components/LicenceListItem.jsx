@@ -1,4 +1,4 @@
-import { KINDS, findById } from '../data/categories.js';
+import { KINDS, findById } from '../content/index.js';
 
 /** One licence in a list: colour of its kind, name, town and year. */
 export function LicenceListItem({ licence, onClick }) {

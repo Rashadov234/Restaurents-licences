@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "licence_letters.schema.json",
+  "title": "licence_letters",
+  "description": "The Arabic letter at the start of a licence number, such as the ج in ج/3754. It does not always match the governorate of the town.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": { "$ref": "common.schema.json#/definitions/slug" },
+      "order": { "$ref": "common.schema.json#/definitions/order" },
+      "letter": { "type": ["string", "null"], "maxLength": 1, "description": "The letter, or null for numbers without one" },
+      "labelEn": { "$ref": "common.schema.json#/definitions/label" },
+      "labelAr": { "$ref": "common.schema.json#/definitions/label" }
+    },
+    "required": ["id", "order", "letter", "labelEn", "labelAr"],
+    "additionalProperties": false
+  }
+}

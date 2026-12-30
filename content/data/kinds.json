@@ -1,0 +1,50 @@
+[
+  {
+    "id": "restaurants",
+    "order": 1,
+    "chartOrder": 1,
+    "colour": "#0a8fae",
+    "labelEn": "Restaurants",
+    "labelAr": "مطاعم"
+  },
+  {
+    "id": "snacks",
+    "order": 2,
+    "chartOrder": 2,
+    "colour": "#e58a00",
+    "labelEn": "Snack and sandwich shops",
+    "labelAr": "سناك وسندويش"
+  },
+  {
+    "id": "nightlife",
+    "order": 3,
+    "chartOrder": 4,
+    "colour": "#7a64c0",
+    "labelEn": "Nightlife",
+    "labelAr": "ملاهٍ وحانات"
+  },
+  {
+    "id": "cafes",
+    "order": 4,
+    "chartOrder": 3,
+    "colour": "#3f9f70",
+    "labelEn": "Cafés, tea and sweets",
+    "labelAr": "مقاهٍ وشاي وحلويات"
+  },
+  {
+    "id": "juice",
+    "order": 5,
+    "chartOrder": 5,
+    "colour": "#d96565",
+    "labelEn": "Juice bars",
+    "labelAr": "عصير ومرطبات"
+  },
+  {
+    "id": "guesthouses",
+    "order": 6,
+    "chartOrder": 6,
+    "colour": "#1e3a5f",
+    "labelEn": "Guesthouses",
+    "labelAr": "بيوت ضيافة"
+  }
+]

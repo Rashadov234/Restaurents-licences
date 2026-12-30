@@ -1,13 +1,13 @@
+import { SITE } from '../content/index.js';
 import { indexesWhere, licences } from '../lib/licences.js';
 
-const FIRST_YEAR = 2000;
-const LAST_YEAR = 2025;
-const BUSIEST_YEAR_COUNT = 60;
+const { first: FIRST_YEAR, last: LAST_YEAR } = SITE.years;
 
 const YEARS = Array.from({ length: LAST_YEAR - FIRST_YEAR + 1 }, (_, i) => FIRST_YEAR + i);
 const MEMBERS_BY_YEAR = new Map(
   YEARS.map((year) => [year, indexesWhere((licence) => licence.year === year)]),
 );
+const BUSIEST_YEAR_COUNT = Math.max(...[...MEMBERS_BY_YEAR.values()].map((members) => members.length));
 
 const yearLabel = (year) => ({ en: String(year), ar: String(year) });
 

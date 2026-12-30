@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "governorates.schema.json",
+  "title": "governorates",
+  "description": "A region on the map.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": { "$ref": "common.schema.json#/definitions/slug" },
+      "order": { "$ref": "common.schema.json#/definitions/order" },
+      "colour": { "$ref": "common.schema.json#/definitions/colour" },
+      "mapSide": { "$ref": "common.schema.json#/definitions/mapSide" },
+      "labelEn": { "$ref": "common.schema.json#/definitions/label" },
+      "labelAr": { "$ref": "common.schema.json#/definitions/label" }
+    },
+    "required": ["id", "order", "colour", "mapSide", "labelEn", "labelAr"],
+    "additionalProperties": false
+  }
+}

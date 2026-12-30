@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "navigation_links.schema.json",
+  "title": "navigation_links",
+  "description": "The links under the banner. Their words are in ui_strings under navigation.<id>.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": { "type": "string", "pattern": "^[a-zA-Z]+$", "description": "Names the link's words and icon" },
+      "order": { "$ref": "common.schema.json#/definitions/order" },
+      "sectionId": { "type": "string", "description": "The section it scrolls to: sections.id" }
+    },
+    "required": ["id", "order", "sectionId"],
+    "additionalProperties": false
+  }
+}

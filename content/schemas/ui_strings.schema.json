@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "ui_strings.schema.json",
+  "title": "ui_strings",
+  "description": "Every word of the interface: one row per key, one column per language. A value may hold {placeholders}, filled in by the code; keep the same ones in every language.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "key": { "type": "string", "pattern": "^[a-zA-Z]+(\\.[a-zA-Z]+)*$", "description": "Dotted path, such as registry.columns.number" },
+      "en": { "type": "string", "minLength": 1 },
+      "ar": { "type": "string", "minLength": 1 }
+    },
+    "required": ["key", "en", "ar"],
+    "additionalProperties": false
+  }
+}

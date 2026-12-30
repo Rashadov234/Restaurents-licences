@@ -1,0 +1,16 @@
+[
+  {
+    "id": "en",
+    "order": 1,
+    "name": "English",
+    "direction": "ltr",
+    "isDefault": true
+  },
+  {
+    "id": "ar",
+    "order": 2,
+    "name": "العربية",
+    "direction": "rtl",
+    "isDefault": false
+  }
+]

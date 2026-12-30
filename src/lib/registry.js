@@ -1,21 +1,11 @@
 // Filtering and sorting the registry. No React in here.
 
-import { DISTRICTS, KINDS, LANDLORDS } from '../data/categories.js';
+import { DISTRICTS, KINDS, LANDLORDS, SITE } from '../content/index.js';
 import { licences } from './licences.js';
 import { normaliseText } from './searchText.js';
 
-/** The table's columns, in order. Their names are in translations.js. */
-export const COLUMNS = [
-  'number',
-  'issuedOn',
-  'name',
-  'type',
-  'className',
-  'investor',
-  'owner',
-  'town',
-  'street',
-];
+/** The table's columns, in order. Their names are in the registry.columns words. */
+export const COLUMNS = SITE.registry.columns;
 
 export const NO_FILTERS = {
   query: '',
@@ -26,7 +16,7 @@ export const NO_FILTERS = {
 };
 
 /** The drop-down filters, in order. Each compares one field of a licence. */
-export const SELECT_FILTERS = ['kind', 'year', 'district', 'landlord'];
+export const SELECT_FILTERS = SITE.registry.filters;
 
 const FILTER_LISTS = {
   kind: KINDS,
