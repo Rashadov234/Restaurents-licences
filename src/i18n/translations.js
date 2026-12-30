@@ -10,7 +10,7 @@ const en = {
   registryLink: {
     title: 'The full registry',
     note: 'All 663 licences. Search, filter and sort.',
-    open: 'Open the registry',
+    open: 'Open page',
     back: 'Back to the charts',
     backNote: 'The map, the dots and the bars.',
     backButton: 'Back',
@@ -155,7 +155,7 @@ const ar = {
   registryLink: {
     title: 'السجل الكامل',
     note: 'كل الرخص الـ663. ابحث وصفِّ ورتّب.',
-    open: 'افتح السجل',
+    open: 'افتح الصفحة',
     back: 'العودة إلى الرسوم',
     backNote: 'الخريطة والنقاط والأعمدة.',
     backButton: 'رجوع',

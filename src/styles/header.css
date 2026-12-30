@@ -32,7 +32,7 @@
 
 .hero .container {
   display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   gap: 16px 48px;
   align-items: center;
   padding-block: 14px;
@@ -88,6 +88,7 @@
 
 .registry-card-row {
   display: flex;
+  flex-wrap: wrap; /* the button drops below the line when the card is too narrow */
   align-items: center;
   justify-content: space-between;
   gap: 8px 12px;
@@ -97,7 +98,8 @@
 .registry-card-row p {
   margin: 0;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 14.5px;
+  white-space: nowrap;
   line-height: 1.4;
 }
 
