@@ -4,33 +4,33 @@ import { useLanguage } from '../i18n/LanguageContext.jsx';
 import { openSetLayout } from '../layouts/openSetLayout.js';
 import { isPhone, prefersReducedMotion } from '../lib/viewport.js';
 
-/** The width of an element, updated when it is resized. */
-function useElementWidth(elementRef) {
-  const [width, setWidth] = useState(0);
+/** The size of an element as "width x height", updated when it is resized. */
+function useElementSize(elementRef) {
+  const [size, setSize] = useState('');
   useLayoutEffect(() => {
     const element = elementRef.current;
-    const measure = () => setWidth(element.clientWidth);
+    const measure = () => setSize(element.clientWidth ? `${element.clientWidth}x${element.clientHeight}` : '');
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(element);
     return () => observer.disconnect();
   }, [elementRef]);
-  return width;
+  return size;
 }
 
 /**
  * Works out the layout of a section and has the engine show it.
  * The dots fly when the content changes (another view, a set opened or closed) and
- * jump when only the page changed (window resized, other language).
+ * jump when only the page changed (area resized, other language).
  */
 export function useStageLayout({ areaRef, engineRef, buildLayout, openSet, isStarted }) {
   const { language } = useLanguage();
-  const width = useElementWidth(areaRef);
+  const size = useElementSize(areaRef);
   const [layout, setLayout] = useState(null);
   const lastShown = useRef(null);
 
   useLayoutEffect(() => {
-    if (width === 0) return;
+    if (!size) return;
 
     const area = {
       width: areaRef.current.clientWidth,
@@ -52,7 +52,7 @@ export function useStageLayout({ areaRef, engineRef, buildLayout, openSet, isSta
       origin: openSet?.origin,
       instant: isSameContent || prefersReducedMotion(),
     });
-  }, [areaRef, engineRef, buildLayout, openSet, isStarted, language, width]);
+  }, [areaRef, engineRef, buildLayout, openSet, isStarted, language, size]);
 
   return layout;
 }
