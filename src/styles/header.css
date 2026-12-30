@@ -35,18 +35,18 @@
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   gap: 16px 48px;
   align-items: center;
-  padding-block: 14px;
+  padding-block: 32px;
 }
 
 .hero-text {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 118px;
+  min-height: 150px;
 }
 
 .hero h1 {
-  font-size: clamp(27px, 3.5vw, 42px);
+  font-size: clamp(30px, 4vw, 50px);
 }
 
 /* ---- the card that leads to the registry page ---- */
