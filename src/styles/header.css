@@ -121,3 +121,24 @@
     justify-self: start;
   }
 }
+
+/* ---- phones: a shorter banner, the card's button beside its words ---- */
+
+@media (max-width: 760px) {
+  .hero .container {
+    gap: 14px;
+    padding-block: 20px 22px;
+  }
+
+  .registry-card {
+    justify-self: stretch;
+  }
+
+  .registry-card-row p {
+    white-space: normal;
+  }
+
+  .registry-card-row {
+    flex-wrap: nowrap;
+  }
+}

@@ -442,3 +442,73 @@
     min-height: 34px;
   }
 }
+
+/* ---- phones: search first, shorter filters and shorter licence cards ---- */
+
+@media (max-width: 760px) {
+  .registry {
+    padding-top: 28px;
+  }
+
+  .registry .frame {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .registry-search {
+    order: -1;
+    border-bottom: 0;
+    background: var(--tint);
+  }
+
+  .registry-filters {
+    gap: 8px;
+    padding: 0 12px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .registry-filters label {
+    font-size: 12.5px;
+  }
+
+  .registry-filters :is(input, select) {
+    height: 40px;
+    font-size: 15px;
+  }
+
+  .phone-sort {
+    grid-column: 1 / -1;
+  }
+
+  .registry-table tr {
+    padding: 10px 12px;
+  }
+
+  .registry-table td {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 6px;
+    padding: 1px 0;
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+
+  .registry-table td::before {
+    font-size: 12.5px;
+  }
+
+  .registry-table td.name-cell {
+    font-size: 16px;
+  }
+
+  /* The district goes on the same line as the town. */
+  .registry-table td span:has(> small) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 8px;
+  }
+
+  .registry-table small {
+    font-size: 12.5px;
+  }
+}

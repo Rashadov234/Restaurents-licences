@@ -468,3 +468,33 @@
     padding-top: 14px;
   }
 }
+
+/* ---- phones: less space between sections, a tighter legend ---- */
+
+@media (max-width: 760px) {
+  .dot-section + .dot-section,
+  .chart-pair,
+  .chart-pair + .dot-section,
+  .chart-pair > .dot-section + .dot-section {
+    padding-top: 44px;
+  }
+
+  .section-subtitle {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .dot-section .frame {
+    margin-top: 12px;
+  }
+
+  .kind-legend {
+    gap: 0 2px;
+    font-size: 13px;
+  }
+
+  .kind-legend button {
+    min-height: 32px;
+    padding: 2px 6px;
+  }
+}
