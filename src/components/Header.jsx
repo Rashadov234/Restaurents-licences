@@ -1,12 +1,7 @@
 import { useLanguage } from '../i18n/LanguageContext.jsx';
-import { Finder } from './Finder.jsx';
-import { SECTION_ICONS } from './icons.jsx';
 
-/**
- * The language switch, the headline, the card that leads to the registry page (or back
- * from it) and the "find a place" box.
- */
-export function Header({ page, onGoTo, isFinderOpen, onFinderToggle, onPickLicence, onSurprise }) {
+/** The language switch, the headline and the card that leads to the registry page (or back from it). */
+export function Header({ page, onGoTo }) {
   const { text, isArabic, toggleLanguage } = useLanguage();
   const link = text.registryLink;
   const isRegistry = page === 'registry';
@@ -29,31 +24,26 @@ export function Header({ page, onGoTo, isFinderOpen, onFinderToggle, onPickLicen
       <header className="hero">
         <div className="container">
           <div className="hero-text">
-            <div className="hero-title-row">
-              <h1>{text.pageTitle}</h1>
+            <h1>{text.pageTitle}</h1>
+            <p>{text.pageIntro}</p>
+          </div>
+
+          <div className="registry-card">
+            <p className="registry-card-title">{isRegistry ? link.back : link.title}</p>
+            <div className="registry-card-row">
+              <p>{isRegistry ? link.backNote : link.note}</p>
               <a
-                className="registry-card"
+                className="pill"
                 href={isRegistry ? '#' : '#registry'}
                 onClick={(event) => {
                   event.preventDefault();
                   onGoTo(isRegistry ? 'home' : 'registry');
                 }}
               >
-                {SECTION_ICONS[isRegistry ? 'years' : 'registry']}
-                <span>
-                  <b>{isRegistry ? link.back : link.title}</b>
-                  <small>{isRegistry ? link.backNote : link.note}</small>
-                </span>
+                {isRegistry ? link.backButton : link.open}
               </a>
             </div>
-            <p>{text.pageIntro}</p>
           </div>
-          <Finder
-            isOpen={isFinderOpen}
-            onToggle={onFinderToggle}
-            onPickLicence={onPickLicence}
-            onSurprise={onSurprise}
-          />
         </div>
       </header>
     </>

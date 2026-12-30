@@ -7,18 +7,13 @@ const en = {
   pageIntro:
     "The ministry's list shows nine licences from 2021 to 2025, against 60 in 2007 alone. Every dot on this page is one licence.",
 
-  finder: {
-    label: 'Find a place and follow its dot',
-    placeholder: 'Name, town or company',
-    surprise: 'Surprise me',
-    empty: 'No licence matches. Try a town or fewer letters.',
-  },
-
   registryLink: {
     title: 'The full registry',
     note: 'All 663 licences. Search, filter and sort.',
+    open: 'Open the registry',
     back: 'Back to the charts',
-    backNote: 'Dots, map and bars',
+    backNote: 'The map, the dots and the bars.',
+    backButton: 'Back',
   },
 
   navigation: {
@@ -157,18 +152,13 @@ const ar = {
   pageIntro:
     'تُظهر لائحة الوزارة تسع رخص بين 2021 و2025، مقابل 60 رخصة في 2007 وحدها. كل نقطة في هذه الصفحة هي رخصة واحدة.',
 
-  finder: {
-    label: 'ابحث عن مكان وتتبّع نقطته',
-    placeholder: 'الاسم أو البلدة أو الشركة',
-    surprise: 'فاجئني',
-    empty: 'لا نتائج. جرّب اسم بلدة أو أحرفاً أقل.',
-  },
-
   registryLink: {
     title: 'السجل الكامل',
     note: 'كل الرخص الـ663. ابحث وصفِّ ورتّب.',
+    open: 'افتح السجل',
     back: 'العودة إلى الرسوم',
-    backNote: 'النقاط والخريطة والأعمدة',
+    backNote: 'الخريطة والنقاط والأعمدة.',
+    backButton: 'رجوع',
   },
 
   navigation: {

@@ -10,7 +10,7 @@ import { ViewPicker } from './components/ViewPicker.jsx';
 import { kindsLayout, landlordsLayout, starsLayout } from './layouts/barsLayout.js';
 import { placesLayout } from './layouts/placesLayout.js';
 import { yearsLayout } from './layouts/yearsLayout.js';
-import { randomIndex, sortByKindThenDate } from './lib/licences.js';
+import { sortByKindThenDate } from './lib/licences.js';
 import { scrollBehaviour } from './lib/viewport.js';
 
 const SECTION_IDS = ['places', 'years', 'kinds', 'stars', 'landlords'];
@@ -57,7 +57,6 @@ export default function App() {
   // The licence card: { index, origin, sectionId }, or null when closed.
   const [openCard, setOpenCard] = useState(null);
   const [followedIndex, setFollowedIndex] = useState(null);
-  const [isFinderOpen, setIsFinderOpen] = useState(false);
   const [mapView, setMapView] = useState('governorate');
   const sectionHandles = useRef({});
   // A section to scroll to once the home page is back, after leaving the registry page.
@@ -80,27 +79,20 @@ export default function App() {
     [],
   );
 
-  // Escape closes one thing at a time: the search results first, then the opened sets.
-  // An open card closes itself, because it is a <dialog>.
+  // Escape closes the opened sets. An open card closes itself, because it is a <dialog>.
   useEffect(() => {
     const onKeyDown = (event) => {
-      if (event.key !== 'Escape' || openCard) return;
-      if (isFinderOpen) setIsFinderOpen(false);
-      else setOpenSets({});
+      if (event.key === 'Escape' && !openCard) setOpenSets({});
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [openCard, isFinderOpen]);
+  }, [openCard]);
 
   /** Opens a set from outside its section (a card or the registry) and scrolls to it. */
   const openSetAndScroll = (sectionId, { label, members }) => {
     goTo('home');
     openSet(sectionId, { label, members: sortByKindThenDate(members), scrollsIntoView: true });
   };
-
-  /** Opens a card out of the licence's dot in the year chart, when the chart is on screen. */
-  const openCardFromYears = (index) =>
-    setOpenCard({ index, origin: sectionHandles.current.years?.dotPosition(index) });
 
   const followFromCard = () => {
     const { index, sectionId: cardSection = 'landlords' } = openCard;
@@ -135,17 +127,7 @@ export default function App() {
 
   return (
     <>
-      <Header
-        page={page}
-        onGoTo={goTo}
-        isFinderOpen={isFinderOpen}
-        onFinderToggle={setIsFinderOpen}
-        onPickLicence={(index) => {
-          setFollowedIndex(index);
-          openCardFromYears(index);
-        }}
-        onSurprise={() => openCardFromYears(randomIndex())}
-      />
+      <Header page={page} onGoTo={goTo} />
 
       {page === 'registry' ? (
         <main>

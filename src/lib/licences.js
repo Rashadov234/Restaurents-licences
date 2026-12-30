@@ -27,7 +27,6 @@ export const licences = records.map((record, index) => {
     governorate: governorateOf(record.district),
     letter: letterOf(record.number),
     // Text the "find a place" box looks in, after the name itself.
-    finderText: normaliseText([record.town, record.investor, record.number, record.district].join(' ')),
     // Text the registry's search box looks in.
     registryText: normaliseText(
       [
