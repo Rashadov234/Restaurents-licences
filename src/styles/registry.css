@@ -1,0 +1,311 @@
+/* The table of all licences. On phones every row becomes a small card. */
+
+.registry {
+  padding-top: 48px;
+  scroll-margin-top: 8px;
+}
+
+.registry-intro {
+  max-width: 70ch;
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.registry .frame {
+  margin-top: 18px;
+}
+
+/* ---- filters ---- */
+
+.registry-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--tint);
+}
+
+.registry-filters label {
+  color: var(--body);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.registry-filters :is(input, select) {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin-top: 3px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--navy);
+  font: inherit;
+  font-size: 16px;
+  text-overflow: ellipsis;
+}
+
+.registry-filters .is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+.phone-sort {
+  display: none;
+}
+
+/* ---- count, buttons and pages ---- */
+
+.registry-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 12px 18px;
+}
+
+.registry-bar p {
+  color: var(--body);
+  font-size: 15px;
+}
+
+.registry-bar p b {
+  margin-inline-end: 5px;
+  color: var(--accent-deep);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.registry-bar div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-button {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: #fff;
+  font-weight: 700;
+}
+
+.page-button[aria-current] {
+  border-color: transparent;
+  background: var(--accent-gradient-deep);
+  color: #fff;
+}
+
+.page-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---- table ---- */
+
+.registry-table {
+  overflow-x: auto;
+  border-block: 1px solid var(--line);
+}
+
+.registry-table table {
+  width: 100%;
+  min-width: 1180px;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.registry-table th {
+  padding: 0;
+  background: var(--accent-soft);
+  text-align: start;
+  white-space: nowrap;
+}
+
+.registry-table th button {
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 0;
+  background: none;
+  text-align: start;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.registry-table th button:hover {
+  color: var(--accent-deep);
+}
+
+.registry-table th span {
+  display: inline-block;
+  width: 1em;
+  margin-inline-start: 3px;
+  color: var(--accent-deep);
+}
+
+.registry-table td {
+  padding: 9px 10px;
+  border-top: 1px solid var(--line);
+  color: var(--body);
+  vertical-align: top;
+}
+
+.registry-table tbody tr {
+  cursor: pointer;
+}
+
+.registry-table tbody tr:hover {
+  background: var(--tint);
+}
+
+.registry-table .no-wrap {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.registry-table td i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-inline-end: 7px;
+  border-radius: 50%;
+}
+
+.registry-table small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.name-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  text-align: start;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.registry-table tr:hover .name-button {
+  color: var(--accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hard-to-read {
+  display: table;
+  margin-top: 3px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--warning-soft);
+  color: var(--warning-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.empty-message--registry {
+  padding: 28px 18px;
+}
+
+@media (max-width: 1000px) {
+  .registry-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .registry-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 14px 12px;
+  }
+
+  .registry-filters label:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .phone-sort {
+    display: block;
+  }
+
+  .registry-bar {
+    padding: 12px;
+  }
+
+  .registry-table {
+    overflow: visible;
+  }
+
+  .registry-table table {
+    min-width: 0;
+  }
+
+  .registry-table thead {
+    display: none;
+  }
+
+  .registry-table :is(table, tbody) {
+    display: block;
+  }
+
+  .registry-table tr {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .registry-table td {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 8px;
+    padding: 2px 0;
+    border: 0;
+  }
+
+  .registry-table td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+
+  .registry-table td > bdi {
+    justify-self: start;
+  }
+
+  [dir='ltr'] .registry-table td bdi {
+    text-align: left;
+  }
+
+  [dir='rtl'] .registry-table td bdi {
+    text-align: right;
+  }
+
+  .registry-table td.name-cell {
+    order: -1;
+    display: block;
+    padding-bottom: 5px;
+    font-size: 17px;
+  }
+
+  .registry-table td.name-cell::before {
+    content: none;
+  }
+
+  .registry-table td.no-wrap {
+    white-space: normal;
+  }
+
+  .name-button {
+    min-height: 34px;
+  }
+}

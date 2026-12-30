@@ -1,0 +1,158 @@
+/* The dialog with the full record of one licence. */
+
+.licence-dialog {
+  width: min(620px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--navy);
+  box-shadow: 0 20px 50px #1018284d;
+}
+
+.licence-dialog::backdrop {
+  background: #1e3a5f8c;
+  backdrop-filter: blur(3px);
+}
+
+.licence-card {
+  position: relative;
+  padding: 26px 26px 20px;
+}
+
+.licence-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 8px;
+  background: var(--kind-colour);
+}
+
+.licence-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.licence-number {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.close-button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.licence-card h2 {
+  margin: 4px 0 8px;
+  text-align: left;
+  font-size: clamp(25px, 5vw, 34px);
+  line-height: 1.35;
+}
+
+[dir='rtl'] .licence-card h2 {
+  text-align: right;
+}
+
+.kind-tag {
+  display: inline-block;
+  padding: 3px 13px;
+  border-radius: 999px;
+  background: var(--kind-colour);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.star-row {
+  display: inline-flex;
+  gap: 3px;
+  margin-inline-start: 10px;
+  vertical-align: middle;
+}
+
+.star-row svg {
+  width: 22px;
+  height: 22px;
+}
+
+.licence-card dl {
+  margin: 16px 0 0;
+}
+
+.licence-card dl div {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+
+.licence-card dt {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.licence-card dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.see-all {
+  min-height: 38px;
+  padding: 3px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: #0a6f89;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.see-all:hover {
+  background: var(--accent-deep);
+  color: #fff;
+}
+
+.reading-note {
+  margin-top: 10px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--warning-soft);
+  color: var(--warning-ink);
+  font-size: 14.5px;
+}
+
+.licence-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+@media (max-width: 480px) {
+  .licence-card {
+    padding: 22px 16px 16px;
+  }
+
+  .licence-card dl div {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+}
