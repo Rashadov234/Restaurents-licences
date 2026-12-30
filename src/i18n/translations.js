@@ -87,11 +87,8 @@ const en = {
     street: 'Street',
     investor: 'Investor',
     owner: 'Property owner',
-    scanPage: 'Scan page',
-    seeAll: (count) => `See all ${count}`,
     hardToRead: 'Hard to read in the scan: ',
     follow: 'Follow this dot',
-    another: 'Another at random',
   },
 
   registry: {
@@ -240,11 +237,8 @@ const ar = {
     street: 'الشارع',
     investor: 'المستثمر',
     owner: 'مالك العقار',
-    scanPage: 'صفحة المستند',
-    seeAll: (count) => `عرض الكل (${count})`,
     hardToRead: 'صعب القراءة في المستند: ',
     follow: 'تتبّع هذه النقطة',
-    another: 'رخصة عشوائية أخرى',
   },
 
   registry: {

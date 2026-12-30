@@ -1,50 +1,11 @@
 import { useLayoutEffect, useRef } from 'react';
 
-import { KINDS, LANDLORDS, LICENCE_LETTERS, STAR_CLASSES, findById } from '../data/categories.js';
+import { KINDS, LICENCE_LETTERS, findById } from '../data/categories.js';
 import { STAR_PATH } from '../data/shapes.js';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import { formatLongDate } from '../lib/dates.js';
 import { licences } from '../lib/licences.js';
 import { prefersReducedMotion } from '../lib/viewport.js';
-
-const sameLabel = (value) => ({ en: String(value), ar: String(value) });
-
-/**
- * The rows with a "See all" button. Each names the licences that share this value and the
- * section they open in when the card was not opened from a section.
- */
-const relatedSets = (licence) => ({
-  issued: {
-    homeSection: 'years',
-    label: sameLabel(licence.year),
-    isRelated: (other) => other.year === licence.year,
-  },
-  starClass: {
-    homeSection: 'stars',
-    label: findById(STAR_CLASSES, licence.stars).label,
-    isRelated: (other) => other.stars === licence.stars,
-  },
-  letter: {
-    homeSection: 'places',
-    label: findById(LICENCE_LETTERS, licence.letter).label,
-    isRelated: (other) => other.letter === licence.letter,
-  },
-  town: {
-    homeSection: 'places',
-    label: sameLabel(licence.town),
-    isRelated: (other) => other.town === licence.town,
-  },
-  investor: {
-    homeSection: 'landlords',
-    label: sameLabel(licence.investor),
-    isRelated: (other) => other.investorKey === licence.investorKey,
-  },
-  owner: {
-    homeSection: 'landlords',
-    label: findById(LANDLORDS, licence.landlord).label,
-    isRelated: (other) => other.landlord === licence.landlord,
-  },
-});
 
 /** A reading note is written as "Arabic / English". */
 const noteInLanguage = (note, language) => {
@@ -70,12 +31,11 @@ function animateCard(dialog, origin, isReplacement) {
 }
 
 /** The full record of one licence, in a dialog. */
-export function LicenceCard({ index, origin, isFollowed, onClose, onToggleFollow, onShowAnother, onOpenSet }) {
+export function LicenceCard({ index, origin, isFollowed, onClose, onToggleFollow }) {
   const { language, text } = useLanguage();
   const dialogRef = useRef(null);
   const licence = licences[index];
   const kind = findById(KINDS, licence.kind);
-  const related = relatedSets(licence);
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
@@ -93,24 +53,7 @@ export function LicenceCard({ index, origin, isFollowed, onClose, onToggleFollow
     ['street', licence.street],
     ['investor', licence.investor],
     ['owner', licence.owner],
-    ['scanPage', licence.scanPage],
   ];
-
-  const renderSeeAll = (rowId) => {
-    const set = related[rowId];
-    if (!set) return null;
-    const members = licences.filter(set.isRelated).map((other) => other.index);
-    if (members.length < 2) return null;
-    return (
-      <button
-        type="button"
-        className="see-all"
-        onClick={() => onOpenSet(set.homeSection, { label: set.label, members })}
-      >
-        {text.card.seeAll(members.length)}
-      </button>
-    );
-  };
 
   return (
     <dialog
@@ -152,7 +95,6 @@ export function LicenceCard({ index, origin, isFollowed, onClose, onToggleFollow
               <dt>{text.card[rowId]}</dt>
               <dd>
                 <bdi>{value || '—'}</bdi>
-                {renderSeeAll(rowId)}
               </dd>
             </div>
           ))}
@@ -168,9 +110,6 @@ export function LicenceCard({ index, origin, isFollowed, onClose, onToggleFollow
         <div className="licence-actions">
           <button type="button" className="pill" onClick={onToggleFollow}>
             {isFollowed ? text.stage.stopFollowing : text.card.follow}
-          </button>
-          <button type="button" className="pill pill--ghost" onClick={onShowAnother}>
-            {text.card.another}
           </button>
         </div>
       </div>

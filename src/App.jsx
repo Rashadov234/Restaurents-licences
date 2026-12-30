@@ -192,11 +192,6 @@ export default function App() {
           isFollowed={followedIndex === openCard.index}
           onClose={() => setOpenCard(null)}
           onToggleFollow={followFromCard}
-          onShowAnother={() => setOpenCard({ index: randomIndex(), sectionId: openCard.sectionId })}
-          onOpenSet={(homeSectionId, set) => {
-            setOpenCard(null);
-            openSetAndScroll(openCard.sectionId ?? homeSectionId, set);
-          }}
         />
       )}
     </>
