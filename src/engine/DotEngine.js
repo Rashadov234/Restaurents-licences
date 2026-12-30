@@ -106,6 +106,7 @@ export class DotEngine {
     let shortest = limit;
     for (const index of candidates) {
       const dot = this.dots[index];
+      if (dot.opacity < 0.05) continue; // hidden dots, such as those inside a bar, are not picked
       const distance = Math.hypot(dot.x - x, dot.y - y) - (openSet ? dot.radius : 0);
       if (distance < shortest) {
         shortest = distance;

@@ -63,7 +63,15 @@
   }
 
   .dot-section--kinds .stage,
-  .dot-section--stars .stage {
+  .dot-section--stars .stage,
+  .dot-section--landlords .stage {
+    height: 330px;
+  }
+
+  /* A set opened from a licence card needs the room the dots take. */
+  .dot-section--kinds .stage:has(.dot-area--open-set),
+  .dot-section--stars .stage:has(.dot-area--open-set),
+  .dot-section--landlords .stage:has(.dot-area--open-set) {
     height: 580px;
   }
 
@@ -85,8 +93,9 @@
   }
 
   .dot-section--kinds .dot-area,
-  .dot-section--stars .dot-area {
-    height: 640px;
+  .dot-section--stars .dot-area,
+  .dot-section--landlords .dot-area {
+    height: 380px;
   }
 
   .dot-section .dot-area--open-set {
@@ -281,7 +290,7 @@
   display: flex;
   align-items: center;
   color: var(--accent-deep);
-  font-size: 28px;
+  font-size: 22px;
   font-weight: 800;
   line-height: 1;
   white-space: nowrap;
@@ -312,7 +321,7 @@
   }
 
   .bar-count {
-    font-size: 23px;
+    font-size: 19px;
   }
 }
 

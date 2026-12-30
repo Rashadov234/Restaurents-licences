@@ -29,20 +29,36 @@ const painters = {
     context.fillRect(x - 0.5, y, 1, height);
   },
 
-  /** The pale bar behind a row of dots. It grows as it fades in; a negative width grows to the left. */
-  bar(context, { x, y, width, height, colour }, fade) {
+  /**
+   * A solid bar split into one segment per kind. It grows as it fades in; a negative width
+   * grows to the left. When a kind is lit, the other segments go pale.
+   */
+  stackedBar(context, { x, y, width, height, segments }, fade, { litKind }) {
     const grownWidth = width * fade;
-    context.globalAlpha = fade * 0.18;
-    context.fillStyle = colour;
+    const direction = Math.sign(width) || 1;
+    const radius = Math.min(4, height / 2);
+
+    context.save();
     context.beginPath();
     context.roundRect(
       Math.min(x, x + grownWidth),
       y,
       Math.abs(grownWidth),
       height,
-      width < 0 ? [8, 0, 0, 8] : [0, 8, 8, 0],
+      direction < 0 ? [radius, 0, 0, radius] : [0, radius, radius, 0],
     );
-    context.fill();
+    context.clip();
+
+    let start = x;
+    segments.forEach(({ kind, colour, share }) => {
+      const length = grownWidth * share;
+      context.globalAlpha = fade * (litKind === null || litKind === kind ? 1 : 0.15);
+      context.fillStyle = colour;
+      // A hair of overlap so no seam shows between segments.
+      context.fillRect(Math.min(start, start + length) - 0.5, y, Math.abs(length) + 1, height);
+      start += length;
+    });
+    context.restore();
   },
 
   /** The line from a name beside the map to its dots. */

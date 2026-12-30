@@ -1,48 +1,38 @@
-import { KINDS, STAR_CLASSES, findById } from '../data/categories.js';
+import { KINDS, LANDLORDS, STAR_CLASSES, findById } from '../data/categories.js';
 import { indexesWhere, licences } from '../lib/licences.js';
 
 const TICK_STEP = 100;
 
 /**
- * A horizontal bar graph built from dots. Every bar has the same number of dots in
- * each column, so the length of a bar follows its count.
+ * A horizontal bar graph. Each bar is split into one segment per kind, so the colours of
+ * the kinds still show. The licence dots fly into their segment and fade out there.
  *
- * @param rows [{ id, label, colour, members }]
+ * @param rows [{ id, label, members }]
  */
 function barsLayout(rows, { width, height, isPhone, language }) {
   const isRtl = language === 'ar';
   const padding = isPhone ? 16 : 28;
   const nameWidth = isPhone ? 0 : Math.min(230, width * 0.24); // on phones the name sits above its bar
-  const nameHeight = isPhone ? 28 : 0;
-  const countWidth = isPhone ? 60 : 80;
+  const nameHeight = isPhone ? 24 : 0;
+  const countWidth = isPhone ? 52 : 64;
   const barsStart = padding + nameWidth;
   const barsWidth = width - padding - barsStart - countWidth;
-  const top = isPhone ? 10 : 18;
-  const scaleHeight = 38;
-  const maxBarHeight = isPhone ? 54 : 60;
+  const top = isPhone ? 6 : 10;
+  const scaleHeight = 30;
   const rowPitch = (height - top - scaleHeight) / rows.length;
+  const barHeight = Math.min(isPhone ? 20 : 26, (rowPitch - nameHeight) * 0.62);
   const longest = Math.max(...rows.map((row) => row.members.length));
+  const unit = barsWidth / longest; // pixels per licence
 
   // Arabic reads from the right, so the whole graph is mirrored.
   const toX = (distance) => (isRtl ? width - distance : distance);
-
-  // Try 3 to 14 dots per column and keep whichever gives the largest dots.
-  let perColumn = 1;
-  let spacing = 0;
-  for (let option = 3; option <= 14; option += 1) {
-    const candidate = Math.min(barsWidth / Math.ceil(longest / option), maxBarHeight / option);
-    if (candidate > spacing) {
-      spacing = candidate;
-      perColumn = option;
-    }
-  }
 
   const targets = new Array(licences.length);
   const decorations = [];
   const ticks = [];
 
   for (let value = 0; value <= longest; value += TICK_STEP) {
-    const x = toX(barsStart + (value / perColumn) * spacing);
+    const x = toX(barsStart + value * unit);
     decorations.push({
       type: 'gridline',
       colour: value === 0 ? '#b9d3de' : '#e3ebf1',
@@ -50,35 +40,43 @@ function barsLayout(rows, { width, height, isPhone, language }) {
       y: top,
       height: height - scaleHeight - top,
     });
-    ticks.push({ value, left: x, top: height - scaleHeight + 7 });
+    ticks.push({ value, left: x, top: height - scaleHeight + 5 });
   }
 
   const labelledRows = rows.map((row, position) => {
     const count = row.members.length;
-    const barHeight = perColumn * spacing;
     const rowTop = top + position * rowPitch + (rowPitch - nameHeight - barHeight) / 2;
     const barTop = rowTop + nameHeight;
-    const barLength = Math.ceil(count / perColumn) * spacing + 3;
+    const barLength = Math.max(count * unit, count > 0 ? 3 : 0);
+
+    // One segment per kind, in the order of the legend.
+    const segments = KINDS.map(({ id, colour }) => ({
+      kind: id,
+      colour,
+      members: row.members.filter((index) => licences[index].kind === id),
+    })).filter((segment) => segment.members.length > 0);
 
     decorations.push({
-      type: 'bar',
-      colour: row.colour,
+      type: 'stackedBar',
       x: toX(barsStart),
-      y: barTop - 3,
+      y: barTop,
       width: isRtl ? -barLength : barLength,
-      height: barHeight + 6,
+      height: barHeight,
+      segments: segments.map(({ kind, colour, members }) => ({ kind, colour, share: members.length / count })),
     });
 
-    row.members.forEach((index, n) => {
-      const column = Math.floor(n / perColumn);
-      const dotsInColumn = Math.min(perColumn, count - column * perColumn);
-      targets[index] = {
-        x: toX(barsStart + (column + 0.5) * spacing),
-        y: barTop + ((n % perColumn) + 0.5 + (perColumn - dotsInColumn) / 2) * spacing,
-        radius: spacing * 0.41,
-        opacity: 1,
-      };
-    });
+    let n = 0;
+    segments.forEach(({ members }) =>
+      members.forEach((index) => {
+        targets[index] = {
+          x: toX(barsStart + (n + 0.5) * (barLength / count)),
+          y: barTop + barHeight / 2,
+          radius: Math.min(3, barHeight / 2),
+          opacity: 0,
+        };
+        n += 1;
+      }),
+    );
 
     return {
       id: row.id,
@@ -86,28 +84,36 @@ function barsLayout(rows, { width, height, isPhone, language }) {
       members: row.members,
       nameBox: {
         insetInlineStart: padding,
-        top: isPhone ? rowTop - 3 : rowTop,
+        top: isPhone ? rowTop - 3 : barTop,
         height: isPhone ? nameHeight - 3 : barHeight,
         width: isPhone ? undefined : nameWidth - 14,
       },
-      countBox: { insetInlineStart: barsStart + barLength + 6, top: barTop, height: barHeight },
+      countBox: { insetInlineStart: barsStart + barLength + 8, top: barTop, height: barHeight },
     };
   });
 
   return { targets, groups: [], decorations, rows: labelledRows, ticks };
 }
 
-const KIND_ROWS = ['restaurants', 'snacks', 'cafes', 'nightlife', 'juice', 'guesthouses'].map((id) => {
-  const { label, colour } = findById(KINDS, id);
-  return { id, label, colour, members: indexesWhere((licence) => licence.kind === id) };
-});
+const KIND_ROWS = ['restaurants', 'snacks', 'cafes', 'nightlife', 'juice', 'guesthouses'].map((id) => ({
+  id,
+  label: findById(KINDS, id).label,
+  members: indexesWhere((licence) => licence.kind === id),
+}));
 
 const STAR_ROWS = STAR_CLASSES.map(({ id, label }) => ({
   id,
   label,
-  colour: KINDS[0].colour,
   members: indexesWhere((licence) => licence.stars === id),
 }));
 
+// Largest first, so the bars step down.
+const LANDLORD_ROWS = LANDLORDS.map(({ id, label }) => ({
+  id,
+  label,
+  members: indexesWhere((licence) => licence.landlord === id),
+})).sort((a, b) => b.members.length - a.members.length);
+
 export const kindsLayout = (area) => barsLayout(KIND_ROWS, area);
 export const starsLayout = (area) => barsLayout(STAR_ROWS, area);
+export const landlordsLayout = (area) => barsLayout(LANDLORD_ROWS, area);

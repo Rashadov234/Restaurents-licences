@@ -21,7 +21,6 @@ A group is `{ id, label, members, variant, box }`:
 | File               | Used by                         |
 | ------------------ | ------------------------------- |
 | `yearsLayout.js`   | Years                           |
-| `barsLayout.js`    | Kinds, Stars                    |
+| `barsLayout.js`    | Kinds, Stars, Landlords         |
 | `placesLayout.js`  | Places                          |
-| `landlordsLayout.js` | Landlords                     |
 | `openSetLayout.js` | any section, after a click      |

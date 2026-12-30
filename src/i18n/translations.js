@@ -51,7 +51,7 @@ const en = {
     landlords: {
       title: 'One licence in seven stands on church or waqf property',
       subtitle:
-        'The owner column names monasteries, parishes, religious schools and Islamic endowments. Click a landlord, or a kind below to see only that kind.',
+        'The owner column names monasteries, parishes, religious schools and Islamic endowments. Click a kind below to see only that kind.',
       back: 'Back to all landlords',
     },
   },
@@ -197,7 +197,7 @@ const ar = {
     landlords: {
       title: 'رخصة من كل سبع تقوم على عقار تابع لوقف أو كنيسة أو دير',
       subtitle:
-        'يذكر عمود المالك أديرة ورعايا ومدارس دينية وأوقافاً إسلامية. اضغط على مالك، أو على نوع في الأسفل لعرضه وحده.',
+        'يذكر عمود المالك أديرة ورعايا ومدارس دينية وأوقافاً إسلامية. اضغط على نوع في الأسفل لعرضه وحده.',
       back: 'العودة إلى كل المالكين',
     },
   },
