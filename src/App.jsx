@@ -15,6 +15,9 @@ import { scrollBehaviour } from './lib/viewport.js';
 
 const SECTION_IDS = ['places', 'years', 'kinds', 'stars', 'landlords'];
 
+// Sections that do not show the followed licence.
+const UNFOLLOWED_SECTIONS = new Set(['kinds']);
+
 const scrollToSection = (id) => document.getElementById(id)?.scrollIntoView({ behavior: scrollBehaviour() });
 
 const pageFromHash = () => (window.location.hash === '#registry' ? 'registry' : 'home');
@@ -100,7 +103,8 @@ export default function App() {
     setOpenCard({ index, origin: sectionHandles.current.years?.dotPosition(index) });
 
   const followFromCard = () => {
-    const { index, sectionId = 'landlords' } = openCard;
+    const { index, sectionId: cardSection = 'landlords' } = openCard;
+    const sectionId = UNFOLLOWED_SECTIONS.has(cardSection) ? 'years' : cardSection;
     const isAlreadyFollowed = followedIndex === index;
     setFollowedIndex(isAlreadyFollowed ? null : index);
     setOpenCard(null);
@@ -125,7 +129,7 @@ export default function App() {
     onOpenSet: (set) => openSet(id, set),
     onCloseSet: () => closeSet(id),
     onOpenCard: (index, origin) => setOpenCard({ index, origin, sectionId: id }),
-    followedIndex,
+    followedIndex: UNFOLLOWED_SECTIONS.has(id) ? null : followedIndex,
     onUnfollow: () => setFollowedIndex(null),
   });
 
