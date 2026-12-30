@@ -31,7 +31,7 @@ const HOVER_REACH = { group: 9, licence: 6 };
  *  hasFooter     false hides the footer altogether
  *  listsTowns    lists the towns when the open set is one district
  *  isPaired      sits in a .chart-pair beside another section, so it brings no container of its own
- *  openSet       { label, members, origin, scrollsIntoView } or null
+ *  openSet       { label, members, origin } or null
  *  children      extra controls between the heading and the chart
  */
 export function DotSection({
@@ -92,8 +92,9 @@ export function DotSection({
   useEffect(() => {
     if (!openSet) return;
     setLitKind(null);
-    const isAboveScreen = areaRef.current.getBoundingClientRect().top < 0;
-    if (openSet.scrollsIntoView || (isPhone() && isAboveScreen)) scrollToStage();
+    // Measured only on phones: reading a position makes the browser lay out the page now.
+    const isAboveScreen = () => areaRef.current.getBoundingClientRect().top < 0;
+    if (isPhone() && isAboveScreen()) scrollToStage();
   }, [openSet]);
 
   /** Where a dot is on the screen, so a card can grow out of it. */

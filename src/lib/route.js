@@ -3,13 +3,12 @@
 
 import { useSyncExternalStore } from 'react';
 
-export const LANGUAGES = ['en', 'ar'];
-export const PAGES = ['home', 'registry'];
+const LANGUAGES = ['en', 'ar'];
 
 const ROUTE_CHANGE = 'routechange';
 
 /** Reads { language, page } from a path such as /ar/registry. Anything unknown falls back to English, home. */
-export function parsePath(pathname) {
+function parsePath(pathname) {
   const [first = '', second = ''] = pathname.split('/').filter(Boolean);
   const language = LANGUAGES.includes(first) ? first : 'en';
   const page = second === 'registry' ? 'registry' : 'home';

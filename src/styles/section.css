@@ -190,10 +190,6 @@
   line-height: 1.1;
 }
 
-.group-button--shape {
-  justify-content: flex-start;
-}
-
 .group-button--year,
 .group-button--year-row {
   padding: 0;
@@ -251,11 +247,6 @@
   border-radius: 8px;
 }
 
-@media (max-width: 760px) {
-  .group-button--shape {
-    font-size: 13.5px;
-  }
-}
 
 /* ---- buttons under the chart (phones) ---- */
 

@@ -16,7 +16,7 @@ A group is `{ id, label, members, variant, box }`:
 
 - `members` are licence indexes.
 - `box` is `{ left, top, width, height }`. A group without a box is listed under the chart (phones).
-- `variant` picks the button's look: `year`, `year-row`, `shape`, `governorate` or `district`.
+- `variant` picks the button's look: `year`, `year-row`, `governorate` or `district`.
 
 | File               | Used by                         |
 | ------------------ | ------------------------------- |

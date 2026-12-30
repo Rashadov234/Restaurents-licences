@@ -48,7 +48,7 @@ export const licences = records.map((record, index) => {
 });
 
 /** Sorts licence indexes by kind, then by date, so equal colours sit together. */
-export const sortByKindThenDate = (indexes) =>
+const sortByKindThenDate = (indexes) =>
   [...indexes].sort((a, b) => {
     const first = licences[a];
     const second = licences[b];
@@ -68,6 +68,3 @@ export const countByKind = (indexes) =>
     kind,
     count: indexes.filter((index) => licences[index].kind === kind.id).length,
   })).filter((entry) => entry.count > 0);
-
-/** A random licence index. */
-export const randomIndex = () => Math.floor(Math.random() * licences.length);

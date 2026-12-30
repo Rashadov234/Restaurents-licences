@@ -114,7 +114,6 @@ const en = {
       owner: 'Property owner',
       town: 'Town',
       street: 'Street',
-      readingNote: 'Reading note',
     },
   },
 };
@@ -232,7 +231,6 @@ const ar = {
       owner: 'مالك العقار',
       town: 'المدينة',
       street: 'الشارع',
-      readingNote: 'ملاحظة قراءة',
     },
   },
 };

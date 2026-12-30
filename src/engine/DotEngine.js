@@ -9,8 +9,15 @@ const DECORATIONS_FADE_MS = 600;
 const MINIMUM_RUN_MS = 1250;
 const FONT = 'Cairo, sans-serif';
 
+// Dots fainter than this are not drawn or picked, such as those inside a bar.
+const HIDDEN_OPACITY = 0.01;
+
 const clamp01 = (value) => Math.max(0, Math.min(1, value));
-const easeInOut = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+const easeInOut = (t) => {
+  if (t < 0.5) return 4 * t * t * t;
+  const rest = 2 - 2 * t;
+  return 1 - (rest * rest * rest) / 2;
+};
 
 /**
  * Draws one dot per licence on a canvas and flies the dots from layout to layout.
@@ -26,9 +33,19 @@ export class DotEngine {
     this.colourBy = 'kind';
     this.litKind = null;
     this.hoveredGroup = null;
+    this.hoveredMembers = null; // the hovered group's members as a Set, for quick lookups
     this.followedIndex = null;
+    this.wrappedNames = new Map(); // licence index -> name lines, while names show in an open set
     this.isFlying = false;
     this.frame = 0;
+
+    // Each dot's colour, worked out once for both ways of colouring.
+    this.colours = {
+      kind: licences.map(LICENCE_COLOURS.kind),
+      governorate: licences.map(LICENCE_COLOURS.governorate),
+    };
+
+    this.pixelRatio = null; // set by the first resize
 
     // Dots wait in a spiral around the stage until the section is first seen.
     this.width = canvas.clientWidth;
@@ -56,9 +73,23 @@ export class DotEngine {
    */
   show(layout, { width, height, isRtl, origin, instant = false }) {
     this.resize(width, height);
-    this.layout = layout;
     this.isRtl = isRtl;
+
+    // Resized during a flight: the dots carry on to their new places instead of jumping.
+    if (instant && this.isFlying) {
+      this.layout = layout;
+      this.wrappedNames.clear();
+      this.flights.forEach((flight, index) => {
+        flight.to = layout.targets[index];
+        if (flight.hasLanded) Object.assign(this.dots[index], flight.to);
+      });
+      return;
+    }
+
+    this.layout = layout;
+    this.wrappedNames.clear();
     this.hoveredGroup = null;
+    this.hoveredMembers = null;
     cancelAnimationFrame(this.frame);
 
     if (instant) {
@@ -77,7 +108,9 @@ export class DotEngine {
       delay: (distances[index] / farthest) * RIPPLE_MS + ((index * 53) % 100),
       curve: (((index * 37) % 100) / 100 - 0.5) * 0.5, // bends the path a little
     }));
-    this.startedAt = performance.now();
+    // The clock starts at the first frame, so the work of showing the new page (React,
+    // the browser laying it out) does not eat the start of the flight.
+    this.startedAt = null;
     this.isFlying = true;
     this.frame = requestAnimationFrame((now) => this.step(now));
   }
@@ -90,6 +123,7 @@ export class DotEngine {
   setHoveredGroup(group) {
     if (group === this.hoveredGroup) return;
     this.hoveredGroup = group;
+    this.hoveredMembers = group ? new Set(group.members) : null;
     this.redraw();
   }
 
@@ -106,7 +140,7 @@ export class DotEngine {
     let shortest = limit;
     for (const index of candidates) {
       const dot = this.dots[index];
-      if (dot.opacity < 0.05) continue; // hidden dots, such as those inside a bar, are not picked
+      if (dot.opacity < 0.05) continue; // nearly hidden dots are not picked
       const distance = Math.hypot(dot.x - x, dot.y - y) - (openSet ? dot.radius : 0);
       if (distance < shortest) {
         shortest = distance;
@@ -118,8 +152,11 @@ export class DotEngine {
 
   // ---------------------------------------------------------------- internals
 
+  /** Sizes the canvas. Setting its size clears and reallocates it, so only when it changed. */
   resize(width, height) {
     const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    if (width === this.width && height === this.height && pixelRatio === this.pixelRatio) return;
+    this.pixelRatio = pixelRatio;
     this.width = width;
     this.height = height;
     this.canvas.width = width * pixelRatio;
@@ -128,13 +165,17 @@ export class DotEngine {
   }
 
   step(now) {
+    this.startedAt ??= now;
     const elapsed = now - this.startedAt;
     let isMoving = false;
 
     this.dots.forEach((dot, index) => {
-      const { from, to, delay, curve } = this.flights[index];
+      const flight = this.flights[index];
+      if (flight.hasLanded) return;
+      const { from, to, delay, curve } = flight;
       const time = clamp01((elapsed - delay) / FLIGHT_MS);
       if (time < 1) isMoving = true;
+      else flight.hasLanded = true; // drawn at its target from now on, no more sums
 
       const progress = easeInOut(time);
       const distanceX = to.x - from.x;
@@ -171,16 +212,20 @@ export class DotEngine {
   }
 
   drawDots() {
-    const { context, layout, hoveredGroup, litKind } = this;
-    const hoveredMembers = hoveredGroup && new Set(hoveredGroup.members);
-    const colourBy = layout.openSet ? 'kind' : this.colourBy;
+    const { context, layout, hoveredMembers, litKind } = this;
+    const colours = this.colours[layout.openSet ? 'kind' : this.colourBy];
 
+    let fillStyle = null;
     this.dots.forEach((dot, index) => {
-      const licence = this.licences[index];
+      if (dot.opacity < HIDDEN_OPACITY) return;
       const isOutsideHover = hoveredMembers && !hoveredMembers.has(index);
-      const isUnlit = litKind !== null && !layout.openSet && licence.kind !== litKind;
+      const isUnlit = litKind !== null && !layout.openSet && this.licences[index].kind !== litKind;
       context.globalAlpha = dot.opacity * (isOutsideHover ? 0.22 : 1) * (isUnlit ? 0.13 : 1);
-      context.fillStyle = LICENCE_COLOURS[colourBy](licence);
+      // Dots of a kind sit together, so the colour often stays the same from one to the next.
+      if (colours[index] !== fillStyle) {
+        fillStyle = colours[index];
+        context.fillStyle = fillStyle;
+      }
       this.fillCircle(dot, Math.max(0.6, dot.radius));
     });
   }
@@ -192,25 +237,39 @@ export class DotEngine {
     context.globalAlpha = fade;
     context.textAlign = 'center';
 
-    members.forEach((index) => {
-      const dot = this.dots[index];
-      const licence = this.licences[index];
-      if (showsYears && dot.radius >= 12) {
-        context.fillStyle = '#fff';
-        context.font = `700 ${Math.min(14, dot.radius * 0.8)}px ${FONT}`;
-        context.direction = this.isRtl ? 'rtl' : 'ltr';
-        context.fillText(`’${licence.issuedOn.slice(2, 4)}`, dot.x, dot.y + 4.5);
-      }
-      if (showsNames) {
-        context.fillStyle = '#1e3a5f';
-        context.font = `600 13px ${FONT}`;
-        context.direction = 'rtl';
-        wrapText(context, licence.name, spacing - 8, 2).forEach((line, lineIndex) =>
+    // Setting a font makes the canvas parse it, so each one is set only when it changes,
+    // and the year's size is rounded to whole pixels while the dots grow.
+    if (showsYears) {
+      context.fillStyle = '#fff';
+      context.direction = this.isRtl ? 'rtl' : 'ltr';
+      let fontSize = 0;
+      members.forEach((index) => {
+        const dot = this.dots[index];
+        if (dot.radius < 12) return;
+        const size = Math.round(Math.min(14, dot.radius * 0.8));
+        if (size !== fontSize) {
+          context.font = `700 ${size}px ${FONT}`;
+          fontSize = size;
+        }
+        context.fillText(`’${this.licences[index].issuedOn.slice(2, 4)}`, dot.x, dot.y + 4.5);
+      });
+    }
+
+    if (showsNames) {
+      context.fillStyle = '#1e3a5f';
+      context.font = `600 13px ${FONT}`;
+      context.direction = 'rtl';
+      members.forEach((index) => {
+        const dot = this.dots[index];
+        if (!this.wrappedNames.has(index)) {
+          this.wrappedNames.set(index, wrapText(context, this.licences[index].name, spacing - 8, 2));
+        }
+        this.wrappedNames.get(index).forEach((line, lineIndex) =>
           context.fillText(line, dot.x, dot.y + 40 + lineIndex * 17),
         );
-        context.direction = 'ltr';
-      }
-    });
+      });
+    }
+    context.direction = 'ltr';
   }
 
   /** The followed dot gets a ring and, unless names already show, a name tag. */

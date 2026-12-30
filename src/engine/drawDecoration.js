@@ -7,20 +7,13 @@ const outlineFor = (path) => {
 };
 
 const painters = {
-  /** A filled silhouette: the map of Lebanon or a landlord's drawing. */
-  outline(context, { path, x, y, scale, colour, borderWidth }) {
-    const outline = outlineFor(path);
+  /** A filled silhouette: the map of Lebanon. */
+  outline(context, { path, x, y, scale, colour }) {
     context.save();
     context.translate(x, y);
     context.scale(scale, scale);
     context.fillStyle = colour;
-    context.strokeStyle = colour;
-    context.lineJoin = 'round';
-    if (borderWidth) {
-      context.lineWidth = borderWidth;
-      context.stroke(outline);
-    }
-    context.fill(outline);
+    context.fill(outlineFor(path));
     context.restore();
   },
 

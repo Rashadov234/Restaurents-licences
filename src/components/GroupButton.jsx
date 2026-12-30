@@ -7,12 +7,11 @@ import { countLit } from '../lib/countLit.js';
  */
 export function GroupButton({ group, litKind, onClick }) {
   const { language } = useLanguage();
-  const { id, variant, box, labelTop, members } = group;
+  const { id, variant, box, members } = group;
   const count = countLit(members, litKind);
   const isYear = variant === 'year' || variant === 'year-row';
 
   const style = { ...box };
-  if (labelTop !== undefined) style.paddingTop = labelTop + 4;
   if (!isYear && count === 0) style.opacity = 0.4;
 
   const handleClick = (event) => {
@@ -30,12 +29,6 @@ export function GroupButton({ group, litKind, onClick }) {
       onClick={handleClick}
     >
       {isYear && group.shortLabel}
-      {variant === 'shape' && (
-        <>
-          <b>{count}</b>
-          <span>{group.label[language]}</span>
-        </>
-      )}
       {variant === 'district' && (
         <>
           <span>{group.label[language]}</span>
