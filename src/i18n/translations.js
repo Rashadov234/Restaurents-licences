@@ -9,9 +9,13 @@ const en = {
     title: 'The full registry',
     note: 'All 663 licences. Search, filter and sort.',
     open: 'Open page',
-    back: 'Back to the charts',
-    backNote: 'The map, the dots and the bars.',
-    backButton: 'Back',
+  },
+
+  crumbs: {
+    label: 'Breadcrumb',
+    arrow: '←',
+    back: 'Back',
+    home: 'Home',
   },
 
   navigation: {
@@ -131,9 +135,13 @@ const ar = {
     title: 'السجل الكامل',
     note: 'كل الرخص الـ663. ابحث وصفِّ ورتّب.',
     open: 'افتح الصفحة',
-    back: 'العودة إلى الرسوم',
-    backNote: 'الخريطة والنقاط والأعمدة.',
-    backButton: 'رجوع',
+  },
+
+  crumbs: {
+    label: 'مسار التنقل',
+    arrow: '→',
+    back: 'رجوع',
+    home: 'الرئيسية',
   },
 
   navigation: {

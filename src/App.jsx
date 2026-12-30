@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import { Crumbs } from './components/Crumbs.jsx';
 import { DotSection } from './components/DotSection.jsx';
 import { Header } from './components/Header.jsx';
 import { JumpLinks } from './components/JumpLinks.jsx';
 import { LicenceCard } from './components/LicenceCard.jsx';
 import { Registry } from './components/Registry.jsx';
 import { ViewPicker } from './components/ViewPicker.jsx';
+import { useLanguage } from './i18n/LanguageContext.jsx';
 import { kindsLayout, landlordsLayout, starsLayout } from './layouts/barsLayout.js';
 import { placesLayout } from './layouts/placesLayout.js';
 import { yearsLayout } from './layouts/yearsLayout.js';
@@ -66,6 +68,7 @@ export default function App() {
   // A section to scroll to once the home page is back, after leaving the registry page.
   const pendingScroll = useRef(null);
 
+  const { text } = useLanguage();
   const [page, goTo] = useHashNavigation();
 
   useEffect(() => {
@@ -135,6 +138,7 @@ export default function App() {
 
       {page === 'registry' ? (
         <main>
+          <Crumbs pageTitle={text.registry.title} onBack={() => goTo('home')} />
           <Registry
             onOpenCard={(index, origin) => setOpenCard({ index, origin })}
             onShowAsDots={openSetAndScroll}

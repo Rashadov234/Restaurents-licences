@@ -15,6 +15,99 @@
   margin-top: 18px;
 }
 
+/* ---- the Back button and trail above it ---- */
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding-top: 20px;
+}
+
+.crumbs-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 20px;
+  border-radius: 12px;
+  background: var(--accent);
+  box-shadow: 0 4px 12px #0c9fc124;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.crumbs-back:hover,
+.crumbs-back:focus-visible {
+  background: var(--accent-deep);
+  transform: translateY(-1px);
+}
+
+.crumbs-trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 700;
+  list-style: none;
+}
+
+.crumbs-trail li + li::before {
+  content: '›';
+  margin: 0 10px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+[dir='rtl'] .crumbs-trail li + li::before {
+  content: '‹';
+}
+
+.crumbs-trail a {
+  color: var(--accent-deep);
+  text-decoration: none;
+}
+
+.crumbs-trail a:hover {
+  text-decoration: underline;
+}
+
+.crumbs-trail [aria-current='page'] {
+  color: var(--navy);
+}
+
+.crumbs + .registry {
+  padding-top: 40px;
+}
+
+@media (max-width: 600px) {
+  .crumbs {
+    gap: 10px 14px;
+  }
+
+  .crumbs-back {
+    min-height: 40px;
+    padding: 6px 16px;
+    font-size: 14px;
+  }
+
+  .crumbs-trail {
+    font-size: 14px;
+  }
+
+  .crumbs + .registry {
+    padding-top: 28px;
+  }
+}
+
 /* ---- filters ---- */
 
 .registry-filters {
