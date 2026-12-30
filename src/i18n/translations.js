@@ -16,11 +16,8 @@ const en = {
 
   navigation: {
     years: 'Years',
-    kinds: 'Kinds',
-    places: 'Places',
-    stars: 'Stars',
+    kindsAndStars: 'Kinds and stars',
     landlords: 'Landlords',
-    registry: 'Registry',
   },
 
   sections: {
@@ -124,24 +121,6 @@ const en = {
       readingNote: 'Reading note',
     },
   },
-
-  notes: {
-    title: 'How to read these dots',
-    items: [
-      {
-        title: 'Source',
-        body: "The Ministry of Tourism's reply, 33 scanned pages transcribed into a spreadsheet. It has no list for 2020 or 2024, so those years are unknown, not zero.",
-      },
-      {
-        title: 'Names and types',
-        body: 'Names stay as written in Arabic. A place counts under the first type word in its name, so a “nightclub and restaurant” is nightlife. Eleven records are hard to read in the scan and say so on their card.',
-      },
-      {
-        title: 'Our groupings',
-        body: 'The map goes by town. The letter in a licence number (ب Beirut, ج Mount Lebanon, ط Tripoli, ص Sidon and the South) can differ: 134 of the 516 licences numbered ج are in towns outside Mount Lebanon. Districts and landlord types are our reading of the town and owner columns. Zebdine and Kfour are placed in Nabatieh, and مراح العباس is read as مراح الحباس in Jezzine, after checking public listings.',
-      },
-    ],
-  },
 };
 
 const ar = {
@@ -159,11 +138,8 @@ const ar = {
 
   navigation: {
     years: 'السنوات',
-    kinds: 'الأنواع',
-    places: 'الأماكن',
-    stars: 'النجوم',
+    kindsAndStars: 'الأنواع والنجوم',
     landlords: 'المالكون',
-    registry: 'السجل',
   },
 
   sections: {
@@ -266,24 +242,6 @@ const ar = {
       scanPage: 'صفحة PDF',
       readingNote: 'ملاحظة قراءة',
     },
-  },
-
-  notes: {
-    title: 'كيف تُقرأ هذه النقاط',
-    items: [
-      {
-        title: 'المصدر',
-        body: 'ردّ وزارة السياحة: 33 صفحة ممسوحة ضوئياً نُقلت إلى جدول. لا لائحة فيه لعامي 2020 و2024، فهما غير معروفين وليسا صفراً.',
-      },
-      {
-        title: 'الأسماء والأنواع',
-        body: 'الأسماء كما وردت. يُحتسب المكان بحسب أول كلمة نوع في اسمه. أحد عشر سجلاً صعب القراءة، وهذا مذكور في بطاقته.',
-      },
-      {
-        title: 'تصنيفاتنا',
-        body: 'الخريطة تتبع البلدة. وقد يختلف عنها الحرف في رقم الرخصة (ب بيروت، ج جبل لبنان، ط طرابلس، ص صيدا والجنوب): 134 من أصل 516 رخصة تحمل ج تقع في بلدات خارج جبل لبنان. الأقضية وأنواع المالكين هي قراءتنا لعمودي البلدة والمالك. وضعنا زبدين والكفور في النبطية، وقرأنا مراح العباس على أنها مراح الحباس في جزين، بعد مراجعة مصادر منشورة.',
-      },
-    ],
   },
 };
 

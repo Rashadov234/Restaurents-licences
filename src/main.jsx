@@ -11,7 +11,6 @@ import './styles/section.css';
 import './styles/panel.css';
 import './styles/card.css';
 import './styles/registry.css';
-import './styles/notes.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

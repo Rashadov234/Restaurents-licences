@@ -4,7 +4,6 @@ import { DotSection } from './components/DotSection.jsx';
 import { Header } from './components/Header.jsx';
 import { JumpLinks } from './components/JumpLinks.jsx';
 import { LicenceCard } from './components/LicenceCard.jsx';
-import { Notes } from './components/Notes.jsx';
 import { Registry } from './components/Registry.jsx';
 import { ViewPicker } from './components/ViewPicker.jsx';
 import { kindsLayout, landlordsLayout, starsLayout } from './layouts/barsLayout.js';
@@ -13,7 +12,12 @@ import { yearsLayout } from './layouts/yearsLayout.js';
 import { sortByKindThenDate } from './lib/licences.js';
 import { scrollBehaviour } from './lib/viewport.js';
 
-const SECTION_IDS = ['places', 'years', 'kinds', 'stars', 'landlords'];
+// The links under the banner, and the section each one scrolls to.
+const JUMP_LINKS = [
+  { id: 'years', target: 'years' },
+  { id: 'kindsAndStars', target: 'kinds' },
+  { id: 'landlords', target: 'landlords' },
+];
 
 // Sections that do not show the followed licence.
 const UNFOLLOWED_SECTIONS = new Set(['kinds']);
@@ -138,7 +142,7 @@ export default function App() {
         </main>
       ) : (
         <>
-          <JumpLinks sectionIds={SECTION_IDS} onJump={scrollToSection} />
+          <JumpLinks links={JUMP_LINKS} onJump={scrollToSection} />
 
           <main>
             <DotSection
@@ -162,8 +166,6 @@ export default function App() {
             </div>
             <DotSection {...sectionProps('landlords')} buildLayout={landlordsLayout} hasLegend />
           </main>
-
-          <Notes />
         </>
       )}
 
