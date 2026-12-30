@@ -1,25 +1,16 @@
 import { useMemo, useRef, useState } from 'react';
 
 import { useLanguage } from '../i18n/LanguageContext.jsx';
-import {
-  NO_FILTERS,
-  filterLicences,
-  filtersLabel,
-  hasFilters,
-  sectionForFilters,
-  sortLicences,
-  toTabSeparated,
-} from '../lib/registry.js';
+import { NO_FILTERS, filterLicences, sortLicences } from '../lib/registry.js';
 import { scrollBehaviour } from '../lib/viewport.js';
 import { Pagination } from './Pagination.jsx';
 import { RegistryFilters } from './RegistryFilters.jsx';
 import { RegistryTable } from './RegistryTable.jsx';
 
 const ROWS_PER_PAGE = 25;
-const COPY_MESSAGE_MS = 1800;
 
 /** The table of all licences, with search, filters, sorting and pages. */
-export function Registry({ onOpenCard, onShowAsDots }) {
+export function Registry({ onOpenCard }) {
   const { text } = useLanguage();
   const words = text.registry;
   const sectionRef = useRef(null);
@@ -27,7 +18,6 @@ export function Registry({ onOpenCard, onShowAsDots }) {
   const [filters, setFilters] = useState(NO_FILTERS);
   const [sort, setSort] = useState({ column: 'issuedOn', isAscending: true });
   const [page, setPage] = useState(0);
-  const [copyResult, setCopyResult] = useState(null); // 'copied', 'copyBlocked' or null
 
   const results = useMemo(() => sortLicences(filterLicences(filters), sort), [filters, sort]);
   const pageCount = Math.max(1, Math.ceil(results.length / ROWS_PER_PAGE));
@@ -54,22 +44,6 @@ export function Registry({ onOpenCard, onShowAsDots }) {
     sectionRef.current.scrollIntoView({ behavior: scrollBehaviour() });
   };
 
-  const copyTable = async () => {
-    try {
-      await navigator.clipboard.writeText(toTabSeparated(results, words.columns));
-      setCopyResult('copied');
-    } catch {
-      setCopyResult('copyBlocked');
-    }
-    setTimeout(() => setCopyResult(null), COPY_MESSAGE_MS);
-  };
-
-  const showAsDots = () =>
-    onShowAsDots(sectionForFilters(filters), {
-      label: filtersLabel(filters),
-      members: results.map((licence) => licence.index),
-    });
-
   return (
     <section className="container registry" id="registry" ref={sectionRef}>
       <h2 className="block-title">{words.title}</h2>
@@ -78,26 +52,19 @@ export function Registry({ onOpenCard, onShowAsDots }) {
       <div className="frame">
         <RegistryFilters filters={filters} sort={sort} onFiltersChange={changeFilters} onSortChange={changeSort} />
 
-        <div className="registry-bar">
-          <p aria-live="polite">
-            <b>{results.length}</b> {words.count(results.length)}
-          </p>
-          <div>
-            <button
-              type="button"
-              className="pill pill--ghost"
-              disabled={!hasFilters(filters)}
-              onClick={() => changeFilters(NO_FILTERS)}
-            >
-              {words.clear}
-            </button>
-            <button type="button" className="pill pill--ghost" disabled={isEmpty} onClick={copyTable}>
-              {words[copyResult ?? 'copy']}
-            </button>
-            <button type="button" className="pill" disabled={isEmpty} onClick={showAsDots}>
-              {words.showAsDots}
-            </button>
-          </div>
+        <div className="registry-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <input
+            type="search"
+            autoComplete="off"
+            aria-label={words.filters.query}
+            placeholder={words.filters.query}
+            value={filters.query}
+            onChange={(event) => changeFilters({ ...filters, query: event.target.value })}
+          />
         </div>
 
         <div className="registry-table">

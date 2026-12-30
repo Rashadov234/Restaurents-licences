@@ -1,6 +1,7 @@
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import { COLUMNS, SELECT_FILTERS, filterOptions } from '../lib/registry.js';
 
+/** The drop-down filters and, on phones, the sort order. */
 export function RegistryFilters({ filters, sort, onFiltersChange, onSortChange }) {
   const { language, text } = useLanguage();
   const words = text.registry;
@@ -10,18 +11,6 @@ export function RegistryFilters({ filters, sort, onFiltersChange, onSortChange }
 
   return (
     <div className="registry-filters">
-      <label>
-        {words.filters.query}
-        <input
-          id="registry-query"
-          type="search"
-          autoComplete="off"
-          className={activeClass('query')}
-          value={filters.query}
-          onChange={(event) => setFilter('query', event.target.value)}
-        />
-      </label>
-
       {SELECT_FILTERS.map((filter) => (
         <label key={filter}>
           {words.filters[filter]}

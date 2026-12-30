@@ -11,7 +11,6 @@ import { useLanguage } from './i18n/LanguageContext.jsx';
 import { kindsLayout, landlordsLayout, starsLayout } from './layouts/barsLayout.js';
 import { placesLayout } from './layouts/placesLayout.js';
 import { yearsLayout } from './layouts/yearsLayout.js';
-import { sortByKindThenDate } from './lib/licences.js';
 import { scrollBehaviour } from './lib/viewport.js';
 
 // The links under the banner, and the section each one scrolls to.
@@ -95,12 +94,6 @@ export default function App() {
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [openCard]);
 
-  /** Opens a set from outside its section (a card or the registry) and scrolls to it. */
-  const openSetAndScroll = (sectionId, { label, members }) => {
-    goTo('home');
-    openSet(sectionId, { label, members: sortByKindThenDate(members), scrollsIntoView: true });
-  };
-
   const followFromCard = () => {
     const { index, sectionId: cardSection = 'landlords' } = openCard;
     const sectionId = UNFOLLOWED_SECTIONS.has(cardSection) ? 'years' : cardSection;
@@ -139,10 +132,7 @@ export default function App() {
       {page === 'registry' ? (
         <main>
           <Crumbs pageTitle={text.registry.title} onBack={() => goTo('home')} />
-          <Registry
-            onOpenCard={(index, origin) => setOpenCard({ index, origin })}
-            onShowAsDots={openSetAndScroll}
-          />
+          <Registry onOpenCard={(index, origin) => setOpenCard({ index, origin })} />
         </main>
       ) : (
         <>

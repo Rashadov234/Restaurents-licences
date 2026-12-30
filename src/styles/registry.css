@@ -112,7 +112,7 @@
 
 .registry-filters {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
   padding: 16px 18px;
   border-bottom: 1px solid var(--line);
@@ -150,7 +150,52 @@
   display: none;
 }
 
-/* ---- count, buttons and pages ---- */
+/* ---- search bar ---- */
+
+.registry-search {
+  position: relative;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.registry-search svg {
+  position: absolute;
+  inset-inline-start: 32px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+  color: var(--muted);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.registry-search input {
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding-inline: 44px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--tint);
+  color: var(--navy);
+  font: inherit;
+  font-size: 16px;
+}
+
+.registry-search input::placeholder {
+  color: var(--muted);
+}
+
+.registry-search input:not(:placeholder-shown) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ---- count and pages ---- */
 
 .registry-bar {
   display: flex;
@@ -310,28 +355,23 @@
   padding: 28px 18px;
 }
 
-@media (max-width: 1000px) {
-  .registry-filters {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 760px) {
   .registry-filters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     padding: 14px 12px;
   }
 
-  .registry-filters label:first-child {
-    grid-column: 1 / -1;
-  }
-
   .phone-sort {
     display: block;
   }
 
-  .registry-bar {
+  .registry-bar,
+  .registry-search {
     padding: 12px;
+  }
+
+  .registry-search svg {
+    inset-inline-start: 26px;
   }
 
   .registry-table {

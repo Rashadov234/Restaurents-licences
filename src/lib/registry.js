@@ -1,7 +1,6 @@
-// Filtering, sorting and exporting the registry. No React in here.
+// Filtering and sorting the registry. No React in here.
 
-import { DISTRICTS, KINDS, LANDLORDS, LICENCE_LETTERS, STAR_CLASSES } from '../data/categories.js';
-import { translations } from '../i18n/translations.js';
+import { DISTRICTS, KINDS, LANDLORDS } from '../data/categories.js';
 import { licences } from './licences.js';
 import { normaliseText } from './searchText.js';
 
@@ -23,19 +22,15 @@ export const NO_FILTERS = {
   query: '',
   kind: '',
   year: '',
-  stars: '',
-  letter: '',
   district: '',
   landlord: '',
 };
 
 /** The drop-down filters, in order. Each compares one field of a licence. */
-export const SELECT_FILTERS = ['kind', 'year', 'stars', 'letter', 'district', 'landlord'];
+export const SELECT_FILTERS = ['kind', 'year', 'district', 'landlord'];
 
 const FILTER_LISTS = {
   kind: KINDS,
-  stars: STAR_CLASSES,
-  letter: LICENCE_LETTERS,
   district: DISTRICTS,
   landlord: LANDLORDS,
 };
@@ -56,8 +51,6 @@ export function filterOptions(filter, language) {
     count: licences.filter((licence) => licence[filter] === option.value).length,
   }));
 }
-
-export const hasFilters = (filters) => Object.values(filters).some((value) => value !== '');
 
 /** The licences that pass every filter. The search needs all its words, in any column. */
 export function filterLicences(filters) {
@@ -89,46 +82,4 @@ export function sortLicences(list, { column, isAscending }) {
     if (column !== 'className' && !a[column] !== !b[column]) return a[column] ? -1 : 1;
     return compare(a, b) * direction || compareText(a.issuedOn, b.issuedOn) || a.index - b.index;
   });
-}
-
-/** A name for the filtered set, such as "Nightlife · Keserwan". */
-function describeFilters(filters, language) {
-  const parts = [];
-  if (filters.query.trim()) parts.push(`“${filters.query.trim()}”`);
-  SELECT_FILTERS.filter((filter) => filters[filter] !== '').forEach((filter) => {
-    const value = filters[filter];
-    const entry = FILTER_LISTS[filter]?.find((candidate) => String(candidate.id) === value);
-    parts.push(entry ? entry.label[language] : value);
-  });
-  return parts.join(' · ') || translations[language].registry.title;
-}
-
-export const filtersLabel = (filters) => ({
-  en: describeFilters(filters, 'en'),
-  ar: describeFilters(filters, 'ar'),
-});
-
-// The section where a filtered set is shown as dots. The first filter in use decides.
-const SECTION_FOR_FILTER = [
-  ['landlord', 'landlords'],
-  ['stars', 'stars'],
-  ['district', 'places'],
-  ['letter', 'places'],
-  ['kind', 'landlords'],
-  ['year', 'years'],
-];
-
-export function sectionForFilters(filters) {
-  const match = SECTION_FOR_FILTER.find(([filter]) => filters[filter] !== '');
-  return match ? match[1] : 'landlords';
-}
-
-/** Tab-separated text, which pastes into a spreadsheet as a table. */
-export function toTabSeparated(list, columnNames) {
-  const columns = [...COLUMNS, 'readingNote'];
-  const toCell = (value) => String(value ?? '').replace(/[\t\n]/g, ' ');
-  return [
-    columns.map((column) => columnNames[column]).join('\t'),
-    ...list.map((licence) => columns.map((column) => toCell(licence[column])).join('\t')),
-  ].join('\n');
 }
