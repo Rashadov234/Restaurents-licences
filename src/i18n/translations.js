@@ -40,7 +40,7 @@ const en = {
     kinds: {
       title: 'Two in every three licences are for restaurants',
       subtitle:
-        'Each bar is built from the licences themselves, one dot each, so the longer the bar, the more licences of that kind.',
+        'Each bar counts the licences of one kind, so the longer the bar, the more licences of that kind.',
       back: 'Back to all kinds',
     },
     places: {
@@ -52,7 +52,7 @@ const en = {
     stars: {
       title: 'Only three places on the list carry five stars',
       subtitle:
-        'Nearly half of all licences are two-star. Each bar is built from the licences themselves, one dot each, coloured by kind. Click a kind below to see only that kind.',
+        'Nearly half of all licences are two-star. Each bar is split by kind. Click a kind below to see only that kind.',
       back: 'Back to all stars',
     },
     landlords: {
@@ -193,7 +193,7 @@ const ar = {
     kinds: {
       title: 'رخصتان من كل ثلاث هما لمطاعم',
       subtitle:
-        'كل شريط مؤلف من الرخص نفسها، نقطة لكل رخصة، فكلما طال الشريط زاد عدد رخص هذا النوع.',
+        'كل شريط يعدّ رخص نوع واحد، فكلما طال الشريط زاد عدد رخص هذا النوع.',
       back: 'العودة إلى كل الأنواع',
     },
     places: {
@@ -205,7 +205,7 @@ const ar = {
     stars: {
       title: 'ثلاثة أماكن فقط في اللائحة تحمل خمس نجوم',
       subtitle:
-        'نصف الرخص تقريباً من فئة نجمتين. كل شريط مؤلف من الرخص نفسها، نقطة لكل رخصة، ولونها بحسب النوع. اضغط على نوع في الأسفل لعرضه وحده.',
+        'نصف الرخص تقريباً من فئة نجمتين. كل شريط مقسّم بحسب النوع. اضغط على نوع في الأسفل لعرضه وحده.',
       back: 'العودة إلى كل النجوم',
     },
     landlords: {

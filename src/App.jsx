@@ -170,8 +170,10 @@ export default function App() {
               />
             </DotSection>
             <DotSection {...sectionProps('years')} buildLayout={yearsLayout} hasLegend />
-            <DotSection {...sectionProps('kinds')} buildLayout={kindsLayout} hasFooter={false} />
-            <DotSection {...sectionProps('stars')} buildLayout={starsLayout} hasLegend />
+            <div className="container chart-pair">
+              <DotSection {...sectionProps('kinds')} buildLayout={kindsLayout} hasFooter={false} isPaired />
+              <DotSection {...sectionProps('stars')} buildLayout={starsLayout} hasLegend isPaired />
+            </div>
             <DotSection {...sectionProps('landlords')} buildLayout={landlordsLayout} hasLegend />
           </main>
 

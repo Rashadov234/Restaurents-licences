@@ -30,6 +30,7 @@ const HOVER_REACH = { group: 9, licence: 6 };
  *  hasLegend     shows the kinds under the chart; clicking one lights only that kind
  *  hasFooter     false hides the footer altogether
  *  listsTowns    lists the towns when the open set is one district
+ *  isPaired      sits in a .chart-pair beside another section, so it brings no container of its own
  *  openSet       { label, members, origin, scrollsIntoView } or null
  *  children      extra controls between the heading and the chart
  */
@@ -41,6 +42,7 @@ export function DotSection({
   hasLegend = false,
   hasFooter = true,
   listsTowns = false,
+  isPaired = false,
   openSet,
   onOpenSet,
   onCloseSet,
@@ -197,7 +199,7 @@ export function DotSection({
   );
 
   return (
-    <section className={`container dot-section dot-section--${id}`} id={id}>
+    <section className={`${isPaired ? '' : 'container '}dot-section dot-section--${id}`} id={id}>
       <h2 className="section-title">{words.title}</h2>
       <p className="section-subtitle">{words.subtitle}</p>
       {children}

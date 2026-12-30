@@ -19,6 +19,48 @@
   margin-top: 16px;
 }
 
+/* ---- two charts side by side: Kinds and Stars ---- */
+
+.chart-pair,
+.chart-pair + .dot-section {
+  padding-top: 60px;
+}
+
+.chart-pair > .dot-section {
+  padding-top: 0;
+}
+
+@media (min-width: 1000px) {
+  /* The headings, subtitles and charts of both sides share rows, so the charts line up. */
+  .chart-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    column-gap: 32px;
+  }
+
+  .chart-pair > .dot-section {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    align-content: start;
+  }
+
+  .chart-pair .section-title {
+    font-size: clamp(22px, 2.2vw, 28px);
+  }
+
+  .chart-pair .bar-name {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 999px) {
+  .chart-pair > .dot-section + .dot-section {
+    padding-top: 60px;
+  }
+}
+
 /* ---- stage ---- */
 
 .stage {
