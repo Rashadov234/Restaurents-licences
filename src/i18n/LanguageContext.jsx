@@ -1,16 +1,21 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo } from 'react';
 
+import { navigate, pathFor, useRoute } from '../lib/route.js';
 import { translations } from './translations.js';
 
 const LanguageContext = createContext(null);
 
-/** Holds the current language and keeps <html lang dir> in step with it. */
+/**
+ * Holds the current language, which comes from the address (/en/ or /ar/), and keeps
+ * <html lang dir> and the tab title in step with it.
+ */
 export function LanguageProvider({ children }) {
-  const [language, setLanguage] = useState('en');
+  const { language, page } = useRoute();
 
   useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+    document.title = translations[language].documentTitle;
   }, [language]);
 
   const value = useMemo(
@@ -18,9 +23,10 @@ export function LanguageProvider({ children }) {
       language,
       isArabic: language === 'ar',
       text: translations[language],
-      toggleLanguage: () => setLanguage((current) => (current === 'ar' ? 'en' : 'ar')),
+      // The same page in the other language.
+      toggleLanguage: () => navigate(pathFor({ language: language === 'ar' ? 'en' : 'ar', page })),
     }),
-    [language],
+    [language, page],
   );
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;

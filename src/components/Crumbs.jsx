@@ -1,25 +1,26 @@
 import { useLanguage } from '../i18n/LanguageContext.jsx';
+import { isPlainClick, pathFor } from '../lib/route.js';
 
 /** The top of a sub page: a Back button and the trail "Home › this page". */
 export function Crumbs({ pageTitle, onBack }) {
-  const { text } = useLanguage();
+  const { language, text } = useLanguage();
+  const homePath = pathFor({ language, page: 'home' });
   const words = text.crumbs;
 
   const goBack = (event) => {
-    // Let the browser open the link in a new tab when asked to.
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!isPlainClick(event)) return; // let the browser open it in a new tab
     event.preventDefault();
     onBack();
   };
 
   return (
     <nav className="container crumbs" aria-label={words.label}>
-      <a href="#" className="crumbs-back" onClick={goBack}>
+      <a href={homePath} className="crumbs-back" onClick={goBack}>
         <span aria-hidden="true">{words.arrow}</span> {words.back}
       </a>
       <ol className="crumbs-trail">
         <li>
-          <a href="#" onClick={goBack}>
+          <a href={homePath} onClick={goBack}>
             {words.home}
           </a>
         </li>

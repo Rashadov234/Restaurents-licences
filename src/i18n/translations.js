@@ -2,6 +2,7 @@
 // The names of kinds, stars, landlords and places are in src/data/categories.js.
 
 const en = {
+  documentTitle: "Lebanon's restaurant licences",
   languageSwitch: 'العربية',
   pageTitle: "Lebanon's restaurant licences nearly stopped after 2019",
 
@@ -119,6 +120,7 @@ const en = {
 };
 
 const ar = {
+  documentTitle: 'رخص المطاعم في لبنان',
   languageSwitch: 'English',
   pageTitle: 'رخص المطاعم في لبنان شبه توقفت بعد 2019',
 

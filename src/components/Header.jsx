@@ -1,25 +1,32 @@
 import { useLanguage } from '../i18n/LanguageContext.jsx';
+import { isPlainClick, pathFor } from '../lib/route.js';
 
 /**
  * The language switch and, on the home page, the banner with the headline and the card
  * that leads to the registry page.
  */
 export function Header({ page, onGoTo }) {
-  const { text, isArabic, toggleLanguage } = useLanguage();
+  const { language, text, isArabic, toggleLanguage } = useLanguage();
   const link = text.registryLink;
 
   return (
     <>
       <div className="top-strip">
         <div className="container">
-          <button
-            type="button"
+          <a
             className="language-switch"
+            href={pathFor({ language: isArabic ? 'en' : 'ar', page })}
+            hrefLang={isArabic ? 'en' : 'ar'}
             lang={isArabic ? 'en' : 'ar'}
-            onClick={toggleLanguage}
+            onClick={(event) => {
+              if (isPlainClick(event)) {
+                event.preventDefault();
+                toggleLanguage();
+              }
+            }}
           >
             {text.languageSwitch}
-          </button>
+          </a>
         </div>
       </div>
 
@@ -36,10 +43,12 @@ export function Header({ page, onGoTo }) {
                 <p>{link.note}</p>
                 <a
                   className="pill"
-                  href="#registry"
+                  href={pathFor({ language, page: 'registry' })}
                   onClick={(event) => {
-                    event.preventDefault();
-                    onGoTo('registry');
+                    if (isPlainClick(event)) {
+                      event.preventDefault();
+                      onGoTo('registry');
+                    }
                   }}
                 >
                   {link.open}

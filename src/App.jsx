@@ -11,6 +11,7 @@ import { useLanguage } from './i18n/LanguageContext.jsx';
 import { kindsLayout, landlordsLayout, starsLayout } from './layouts/barsLayout.js';
 import { placesLayout } from './layouts/placesLayout.js';
 import { yearsLayout } from './layouts/yearsLayout.js';
+import { navigate, pathFor, useRoute } from './lib/route.js';
 import { scrollBehaviour } from './lib/viewport.js';
 
 // The links under the banner, and the section each one scrolls to.
@@ -25,35 +26,18 @@ const UNFOLLOWED_SECTIONS = new Set(['kinds']);
 
 const scrollToSection = (id) => document.getElementById(id)?.scrollIntoView({ behavior: scrollBehaviour() });
 
-const pageFromHash = () => (window.location.hash === '#registry' ? 'registry' : 'home');
-
-/**
- * The page to show: 'registry' when the address ends in #registry, otherwise 'home'.
- * Another hash, such as #places, scrolls to that section of the home page.
- */
-function useHashNavigation() {
-  const [page, setPage] = useState(pageFromHash);
-
+/** On the home page, a hash such as #places scrolls to that section, now and when it changes. */
+function useSectionHash(page) {
   useEffect(() => {
+    if (page !== 'home') return undefined;
     const followHash = () => {
-      const nextPage = pageFromHash();
-      setPage(nextPage);
       const id = window.location.hash.slice(1);
-      if (nextPage === 'home' && id) requestAnimationFrame(() => scrollToSection(id));
+      if (id) requestAnimationFrame(() => scrollToSection(id));
     };
     followHash();
     window.addEventListener('hashchange', followHash);
     return () => window.removeEventListener('hashchange', followHash);
-  }, []);
-
-  /** Goes to a page through the address, so the browser's back button returns. */
-  const goTo = useCallback((nextPage) => {
-    if (nextPage === pageFromHash()) return;
-    window.location.hash = nextPage === 'registry' ? 'registry' : '';
-    window.scrollTo(0, 0);
-  }, []);
-
-  return [page, goTo];
+  }, [page]);
 }
 
 export default function App() {
@@ -68,7 +52,18 @@ export default function App() {
   const pendingScroll = useRef(null);
 
   const { text } = useLanguage();
-  const [page, goTo] = useHashNavigation();
+  const { language, page } = useRoute();
+  useSectionHash(page);
+
+  /** Goes to a page in the current language, at its top. */
+  const goTo = useCallback(
+    (nextPage) => {
+      if (nextPage === page) return;
+      navigate(pathFor({ language, page: nextPage }));
+      window.scrollTo(0, 0);
+    },
+    [language, page],
+  );
 
   useEffect(() => {
     if (page !== 'home' || !pendingScroll.current) return;
