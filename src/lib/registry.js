@@ -15,7 +15,6 @@ export const COLUMNS = [
   'owner',
   'town',
   'street',
-  'scanPage',
 ];
 
 export const NO_FILTERS = {
@@ -71,7 +70,6 @@ const comparators = {
   number: (a, b) =>
     compareText(withoutDigits(a.number), withoutDigits(b.number)) || digitsOf(a.number) - digitsOf(b.number),
   className: (a, b) => a.stars - b.stars || compareText(a.className, b.className),
-  scanPage: (a, b) => a.scanPage - b.scanPage,
 };
 
 /** Sorts by one column. Empty cells always come last; equal cells are sorted by date. */

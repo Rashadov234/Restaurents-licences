@@ -55,9 +55,6 @@ function RegistryRow({ licence, onOpenCard }) {
       <td data-label={names.street}>
         <Value>{licence.street}</Value>
       </td>
-      <td className="no-wrap" data-label={names.scanPage}>
-        {licence.scanPage}
-      </td>
     </tr>
   );
 }
