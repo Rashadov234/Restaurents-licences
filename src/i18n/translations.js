@@ -14,6 +14,13 @@ const en = {
     empty: 'No licence matches. Try a town or fewer letters.',
   },
 
+  registryLink: {
+    title: 'The full registry',
+    note: 'All 663 licences. Search, filter and sort.',
+    back: 'Back to the charts',
+    backNote: 'Dots, map and bars',
+  },
+
   navigation: {
     years: 'Years',
     kinds: 'Kinds',
@@ -158,6 +165,13 @@ const ar = {
     placeholder: 'الاسم أو البلدة أو الشركة',
     surprise: 'فاجئني',
     empty: 'لا نتائج. جرّب اسم بلدة أو أحرفاً أقل.',
+  },
+
+  registryLink: {
+    title: 'السجل الكامل',
+    note: 'كل الرخص الـ663. ابحث وصفِّ ورتّب.',
+    back: 'العودة إلى الرسوم',
+    backNote: 'النقاط والخريطة والأعمدة',
   },
 
   navigation: {

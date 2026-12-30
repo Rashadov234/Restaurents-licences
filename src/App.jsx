@@ -15,20 +15,37 @@ import { scrollBehaviour } from './lib/viewport.js';
 
 const SECTION_IDS = ['places', 'years', 'kinds', 'stars', 'landlords'];
 
-const scrollToSection = (id) =>
-  document.getElementById(id)?.scrollIntoView({ behavior: scrollBehaviour() });
+const scrollToSection = (id) => document.getElementById(id)?.scrollIntoView({ behavior: scrollBehaviour() });
 
-/** Scrolls to the section named in the address, such as #places, now and when it changes. */
+const pageFromHash = () => (window.location.hash === '#registry' ? 'registry' : 'home');
+
+/**
+ * The page to show: 'registry' when the address ends in #registry, otherwise 'home'.
+ * Another hash, such as #places, scrolls to that section of the home page.
+ */
 function useHashNavigation() {
+  const [page, setPage] = useState(pageFromHash);
+
   useEffect(() => {
     const followHash = () => {
+      const nextPage = pageFromHash();
+      setPage(nextPage);
       const id = window.location.hash.slice(1);
-      if (id) scrollToSection(id);
+      if (nextPage === 'home' && id) requestAnimationFrame(() => scrollToSection(id));
     };
     followHash();
     window.addEventListener('hashchange', followHash);
     return () => window.removeEventListener('hashchange', followHash);
   }, []);
+
+  /** Goes to a page through the address, so the browser's back button returns. */
+  const goTo = useCallback((nextPage) => {
+    if (nextPage === pageFromHash()) return;
+    window.location.hash = nextPage === 'registry' ? 'registry' : '';
+    window.scrollTo(0, 0);
+  }, []);
+
+  return [page, goTo];
 }
 
 export default function App() {
@@ -40,8 +57,16 @@ export default function App() {
   const [isFinderOpen, setIsFinderOpen] = useState(false);
   const [mapView, setMapView] = useState('governorate');
   const sectionHandles = useRef({});
+  // A section to scroll to once the home page is back, after leaving the registry page.
+  const pendingScroll = useRef(null);
 
-  useHashNavigation();
+  const [page, goTo] = useHashNavigation();
+
+  useEffect(() => {
+    if (page !== 'home' || !pendingScroll.current) return;
+    sectionHandles.current[pendingScroll.current]?.scrollToStage();
+    pendingScroll.current = null;
+  }, [page]);
 
   const openSet = useCallback(
     (sectionId, set) => setOpenSets((current) => ({ ...current, [sectionId]: set })),
@@ -65,19 +90,27 @@ export default function App() {
   }, [openCard, isFinderOpen]);
 
   /** Opens a set from outside its section (a card or the registry) and scrolls to it. */
-  const openSetAndScroll = (sectionId, { label, members }) =>
+  const openSetAndScroll = (sectionId, { label, members }) => {
+    goTo('home');
     openSet(sectionId, { label, members: sortByKindThenDate(members), scrollsIntoView: true });
+  };
 
-  /** Opens a card out of the licence's dot in the year chart. */
+  /** Opens a card out of the licence's dot in the year chart, when the chart is on screen. */
   const openCardFromYears = (index) =>
-    setOpenCard({ index, origin: sectionHandles.current.years.dotPosition(index) });
+    setOpenCard({ index, origin: sectionHandles.current.years?.dotPosition(index) });
 
   const followFromCard = () => {
     const { index, sectionId = 'landlords' } = openCard;
     const isAlreadyFollowed = followedIndex === index;
     setFollowedIndex(isAlreadyFollowed ? null : index);
     setOpenCard(null);
-    if (!isAlreadyFollowed) sectionHandles.current[sectionId].scrollToStage();
+    if (isAlreadyFollowed) return;
+    if (page === 'home') {
+      sectionHandles.current[sectionId].scrollToStage();
+    } else {
+      pendingScroll.current = sectionId;
+      goTo('home');
+    }
   };
 
   const placesLayoutForView = useMemo(() => placesLayout.bind(null, mapView), [mapView]);
@@ -99,6 +132,8 @@ export default function App() {
   return (
     <>
       <Header
+        page={page}
+        onGoTo={goTo}
         isFinderOpen={isFinderOpen}
         onFinderToggle={setIsFinderOpen}
         onPickLicence={(index) => {
@@ -108,34 +143,41 @@ export default function App() {
         onSurprise={() => openCardFromYears(randomIndex())}
       />
 
-      <JumpLinks sectionIds={[...SECTION_IDS, 'registry']} onJump={scrollToSection} />
-
-      <main>
-        <DotSection
-          {...sectionProps('places')}
-          buildLayout={placesLayoutForView}
-          colourBy="governorate"
-          listsTowns
-        >
-          <ViewPicker
-            view={mapView}
-            onChange={(view) => {
-              setMapView(view);
-              closeSet('places');
-            }}
+      {page === 'registry' ? (
+        <main>
+          <Registry
+            onOpenCard={(index, origin) => setOpenCard({ index, origin })}
+            onShowAsDots={openSetAndScroll}
           />
-        </DotSection>
-        <DotSection {...sectionProps('years')} buildLayout={yearsLayout} hasLegend />
-        <DotSection {...sectionProps('kinds')} buildLayout={kindsLayout} hasFooter={false} />
-        <DotSection {...sectionProps('stars')} buildLayout={starsLayout} hasLegend />
-        <DotSection {...sectionProps('landlords')} buildLayout={landlordsLayout} hasLegend />
-      </main>
+        </main>
+      ) : (
+        <>
+          <JumpLinks sectionIds={SECTION_IDS} onJump={scrollToSection} />
 
-      <Registry
-        onOpenCard={(index, origin) => setOpenCard({ index, origin })}
-        onShowAsDots={openSetAndScroll}
-      />
-      <Notes />
+          <main>
+            <DotSection
+              {...sectionProps('places')}
+              buildLayout={placesLayoutForView}
+              colourBy="governorate"
+              listsTowns
+            >
+              <ViewPicker
+                view={mapView}
+                onChange={(view) => {
+                  setMapView(view);
+                  closeSet('places');
+                }}
+              />
+            </DotSection>
+            <DotSection {...sectionProps('years')} buildLayout={yearsLayout} hasLegend />
+            <DotSection {...sectionProps('kinds')} buildLayout={kindsLayout} hasFooter={false} />
+            <DotSection {...sectionProps('stars')} buildLayout={starsLayout} hasLegend />
+            <DotSection {...sectionProps('landlords')} buildLayout={landlordsLayout} hasLegend />
+          </main>
+
+          <Notes />
+        </>
+      )}
 
       {openCard && (
         <LicenceCard
